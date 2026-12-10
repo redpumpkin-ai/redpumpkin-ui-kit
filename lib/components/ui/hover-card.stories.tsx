@@ -12,9 +12,7 @@ const meta = {
     HoverCardTrigger,
   },
   tags: ['autodocs'],
-  args: {
-    open: false,
-  },
+  args: {},
   argTypes: {
     onOpenChange: { action: 'onOpenChange' },
   },
@@ -42,10 +40,10 @@ export const Default: Story = {
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold">@nextjs</h4>
-            <p className="text-sm">The React Framework for the Web</p>
+            <h4 className="text-heading-14">@nextjs</h4>
+            <p className="text-body-14">The React Framework for the Web</p>
             <div className="flex items-center pt-2">
-              <span className="text-muted-foreground text-xs">
+              <span className="text-muted-foreground text-body-12">
                 Joined December 2021
               </span>
             </div>
@@ -100,10 +98,12 @@ export const UserProfile: Story = {
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold">shadcn</h4>
-            <p className="text-muted-foreground text-sm">Software Engineer</p>
+            <h4 className="text-heading-14">shadcn</h4>
+            <p className="text-muted-foreground text-body-14">
+              Software Engineer
+            </p>
             <div className="flex items-center pt-2">
-              <span className="text-muted-foreground text-xs">
+              <span className="text-muted-foreground text-body-12">
                 1.2k followers • 42 following
               </span>
             </div>
@@ -131,16 +131,18 @@ export const ProductCard: Story = {
       <HoverCardContent className="w-80">
         <div className="space-y-3">
           <div className="bg-muted flex aspect-video items-center justify-center rounded-lg">
-            <span className="text-muted-foreground text-sm">Product Image</span>
+            <span className="text-muted-foreground text-body-14">
+              Product Image
+            </span>
           </div>
           <div>
-            <h4 className="text-sm font-semibold">Premium Headphones</h4>
-            <p className="text-muted-foreground text-sm">
+            <h4 className="text-heading-14">Premium Headphones</h4>
+            <p className="text-muted-foreground text-body-14">
               High-quality wireless headphones with noise cancellation
             </p>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-lg font-bold">$299</span>
+            <span className="text-heading-18">$299</span>
             <Button size="sm">Add to Cart</Button>
           </div>
         </div>

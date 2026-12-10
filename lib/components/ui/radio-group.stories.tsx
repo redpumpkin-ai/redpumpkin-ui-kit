@@ -20,16 +20,21 @@ export default meta
 type Story = StoryObj<typeof RadioGroup>
 
 export const Default: Story = {
-  render: () => (
-    <RadioGroup defaultValue="a">
+  render: (args) => (
+    <RadioGroup {...args}>
       <div className="flex items-center gap-2">
         <RadioGroupItem value="a" id="a" />
-        <label htmlFor="a">Option A</label>
+        <label htmlFor="a">Email</label>
       </div>
       <div className="flex items-center gap-2">
         <RadioGroupItem value="b" id="b" />
-        <label htmlFor="b">Option B</label>
+        <label htmlFor="b">SMS</label>
       </div>
     </RadioGroup>
   ),
+}
+
+export const Horizontal: Story = {
+  ...Default,
+  args: { orientation: 'horizontal', size: 'lg' },
 }

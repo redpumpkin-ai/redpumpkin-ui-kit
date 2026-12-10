@@ -24,7 +24,13 @@ const withTheme: Decorator = (Story, context) => {
   if (theme === 'dark') root.classList.add('dark')
 
   return (
-    <div className="bg-background text-foreground w-full p-8">
+    <div
+      className={
+        context.parameters.layout === 'fullscreen'
+          ? 'bg-background text-foreground w-full'
+          : 'bg-background text-foreground w-full p-8'
+      }
+    >
       <Story />
     </div>
   )

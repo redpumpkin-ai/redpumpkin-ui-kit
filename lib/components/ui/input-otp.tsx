@@ -1,21 +1,26 @@
 import * as React from 'react'
 import { OTPInput, OTPInputContext } from 'input-otp'
-import { MinusIcon } from 'lucide-react'
+import { RiSubtractLine } from '@remixicon/react'
 
 import { cn } from '@/lib/utils'
 
 function InputOTP({
   className,
   containerClassName,
+  slotSize = 'default',
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string
+  slotSize?: 'sm' | 'default'
 }) {
   return (
     <OTPInput
       data-slot="input-otp"
+      inputMode="numeric"
+      autoComplete="one-time-code"
       containerClassName={cn(
-        'flex items-center gap-2 has-disabled:opacity-50',
+        'flex items-center gap-2 has-disabled:opacity-50 has-[[aria-invalid=true]]:[&_[data-slot=input-otp-slot]]:border-field-error',
+        slotSize === 'sm' ? '[--slot-size:36px]' : '[--slot-size:44px]',
         containerClassName
       )}
       className={cn('disabled:cursor-not-allowed', className)}
@@ -49,7 +54,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        'data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive dark:bg-input/30 border-input relative flex h-9 w-9 items-center justify-center border-y border-r text-sm transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:z-10 data-[active=true]:ring-[3px]',
+        'border-input bg-field-background text-body-14 data-[active=true]:outline-field-focus aria-invalid:border-field-error aria-invalid:data-[active=true]:outline-field-error relative flex size-[var(--slot-size,44px)] items-center justify-center border-y border-r outline-none first:rounded-l-[8px] first:border-l last:rounded-r-[8px] data-[active=true]:z-10 data-[active=true]:outline-2 data-[active=true]:-outline-offset-2',
         className
       )}
       {...props}
@@ -67,7 +72,7 @@ function InputOTPSlot({
 function InputOTPSeparator({ ...props }: React.ComponentProps<'div'>) {
   return (
     <div data-slot="input-otp-separator" role="separator" {...props}>
-      <MinusIcon />
+      <RiSubtractLine className="size-4" aria-hidden="true" />
     </div>
   )
 }

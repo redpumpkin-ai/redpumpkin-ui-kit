@@ -3,6 +3,7 @@
 import * as React from 'react'
 import * as RechartsPrimitive from 'recharts'
 
+import { Card } from './card'
 import { cn } from '@/lib/utils'
 
 // Format: { THEME_NAME: CSS_SELECTOR }
@@ -55,7 +56,7 @@ function ChartContainer({
         data-slot="chart"
         data-chart={chartId}
         className={cn(
-          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border flex aspect-video justify-center text-xs [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border text-body-12 flex aspect-video justify-center [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
           className
         )}
         {...props}
@@ -143,7 +144,7 @@ function ChartTooltipContent({
 
     if (labelFormatter) {
       return (
-        <div className={cn('font-medium', labelClassName)}>
+        <div className={cn('text-heading-14', labelClassName)}>
           {labelFormatter(value, payload)}
         </div>
       )
@@ -153,7 +154,7 @@ function ChartTooltipContent({
       return null
     }
 
-    return <div className={cn('font-medium', labelClassName)}>{value}</div>
+    return <div className={cn('text-heading-14', labelClassName)}>{value}</div>
   }, [
     label,
     labelFormatter,
@@ -173,7 +174,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        'border-border/50 bg-background grid min-w-[8rem] items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl',
+        'border-border bg-popover text-popover-foreground text-body-12 grid min-w-[180px] items-start gap-1.5 rounded-[8px] border p-3 shadow-xl',
         className
       )}
     >
@@ -190,7 +191,7 @@ function ChartTooltipContent({
               <div
                 key={item.dataKey}
                 className={cn(
-                  '[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5',
+                  '[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-1.5 [&>svg]:h-2.5 [&>svg]:w-2.5',
                   indicator === 'dot' && 'items-center'
                 )}
               >
@@ -206,7 +207,7 @@ function ChartTooltipContent({
                           className={cn(
                             'shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)',
                             {
-                              'h-2.5 w-2.5': indicator === 'dot',
+                              'size-2': indicator === 'dot',
                               'w-1': indicator === 'line',
                               'w-0 border-[1.5px] border-dashed bg-transparent':
                                 indicator === 'dashed',
@@ -224,7 +225,7 @@ function ChartTooltipContent({
                     )}
                     <div
                       className={cn(
-                        'flex flex-1 justify-between leading-none',
+                        'flex flex-1 justify-between',
                         nestLabel ? 'items-end' : 'items-center'
                       )}
                     >
@@ -234,8 +235,8 @@ function ChartTooltipContent({
                           {itemConfig?.label || item.name}
                         </span>
                       </div>
-                      {item.value && (
-                        <span className="text-foreground font-mono font-medium tabular-nums">
+                      {item.value != null && (
+                        <span className="text-text-primary text-body-12 tabular-nums">
                           {item.value.toLocaleString()}
                         </span>
                       )}
@@ -300,7 +301,7 @@ function ChartLegendContent({
                   }}
                 />
               )}
-              {itemConfig?.label}
+              {itemConfig?.label ?? item.value}
             </div>
           )
         })}
@@ -354,4 +355,97 @@ export {
   ChartLegend,
   ChartLegendContent,
   ChartStyle,
+}
+
+type ChartSeries = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+export function ChartLegendItem({
+  series,
+  label,
+  value,
+}: {
+  series: ChartSeries
+  label: React.ReactNode
+  value?: React.ReactNode
+}) {
+  return (
+    <span className="text-body-12 text-text-secondary inline-flex items-center gap-1.5">
+      <span
+        aria-hidden="true"
+        className="size-2 shrink-0 rounded-[2px]"
+        style={{ backgroundColor: `var(--chart-${series})` }}
+      />
+      {label}
+      {value != null && (
+        <span className="text-text-primary tabular-nums">{value}</span>
+      )}
+    </span>
+  )
+}
+
+export function BarListItem({
+  label,
+  value,
+  valueLabel,
+  tone = 'default',
+}: {
+  label: string
+  value: number
+  valueLabel?: string
+  tone?: 'default' | 'highlight'
+}) {
+  const percent = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0
+  return (
+    <div className="text-body-12 grid min-h-5 grid-cols-[min(30%,120px)_minmax(0,1fr)_44px] items-center gap-3">
+      <span className="min-w-0 break-words">{label}</span>
+      <span
+        aria-hidden="true"
+        className="bg-muted h-2 overflow-hidden rounded-[4px]"
+      >
+        <span
+          className={cn(
+            'block h-full rounded-[4px]',
+            tone === 'highlight' ? 'bg-chart-4' : 'bg-chart-2'
+          )}
+          style={{ width: `${percent}%` }}
+        />
+      </span>
+      <span className="text-end tabular-nums">
+        {valueLabel ?? `${percent}%`}
+      </span>
+    </div>
+  )
+}
+
+export function ChartCard({
+  title,
+  description,
+  period,
+  footer,
+  children,
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Card>, 'title'> & {
+  title: React.ReactNode
+  description?: React.ReactNode
+  period?: React.ReactNode
+  footer?: React.ReactNode
+}) {
+  return (
+    <Card {...props} className={cn('gap-4 p-5', className)}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="grid min-w-0 gap-0.5">
+          <h3 className="text-heading-14">{title}</h3>
+          {description && (
+            <p className="text-body-12 text-text-secondary">{description}</p>
+          )}
+        </div>
+        {period}
+      </div>
+      <div className="grid gap-2">{children}</div>
+      {footer && (
+        <div className="flex flex-wrap items-center gap-4">{footer}</div>
+      )}
+    </Card>
+  )
 }

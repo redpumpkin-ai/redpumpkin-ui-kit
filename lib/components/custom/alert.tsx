@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
+import { RiCloseLine as X } from '@remixicon/react'
 
 import { cn } from "@/lib/utils";
 

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const bannerVariants = cva(
-  'relative w-full rounded-lg border px-4 py-3 text-sm grid items-center gap-3 grid-cols-[auto_1fr_auto] [&>svg]:size-4 [&>svg]:translate-y-0.5',
+  'relative w-full rounded-lg border px-4 py-3 text-body-14 grid items-center gap-3 grid-cols-[auto_1fr_auto] [&>svg]:size-4 [&>svg]:translate-y-0.5',
   {
     variants: {
       variant: {
@@ -41,7 +41,7 @@ function BannerTitle({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="banner-title"
       className={cn(
-        'col-start-2 text-lg font-medium tracking-normal',
+        'col-start-2 text-heading-18',
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ function BannerDescription({
     <div
       data-slot="banner-description"
       className={cn(
-        'text-muted-foreground col-start-2 text-sm [&_p]:leading-relaxed',
+        'text-muted-foreground col-start-2 text-body-14',
         className
       )}
       {...props}

@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { RiArrowRightSLine as ChevronRight } from '@remixicon/react'
 import { cn } from "@/lib/utils";
 
 export interface CustomBreadcrumbItem {

@@ -1,3 +1,4 @@
+import { Input } from './input'
 import type { Meta, StoryObj } from '@storybook/react'
 import * as React from 'react'
 import userEvent from '@testing-library/user-event'
@@ -30,7 +31,7 @@ export default meta
 type Story = StoryObj<typeof Popover>
 
 export const Default: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Popover {...args} open={open} onOpenChange={setOpen}>
@@ -40,8 +41,8 @@ export const Default: Story = {
         <PopoverContent className="w-80">
           <div className="grid gap-4">
             <div className="space-y-2">
-              <h4 className="leading-none font-medium">Dimensions</h4>
-              <p className="text-muted-foreground text-sm">
+              <h4 className="text-heading-16">Dimensions</h4>
+              <p className="text-muted-foreground text-body-14">
                 Set the dimensions for the layer.
               </p>
             </div>
@@ -51,7 +52,7 @@ export const Default: Story = {
                 <input
                   id="width"
                   defaultValue="100%"
-                  className="col-span-2 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-2 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
@@ -59,7 +60,7 @@ export const Default: Story = {
                 <input
                   id="maxWidth"
                   defaultValue="300px"
-                  className="col-span-2 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-2 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
@@ -67,7 +68,7 @@ export const Default: Story = {
                 <input
                   id="height"
                   defaultValue="25px"
-                  className="col-span-2 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-2 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
@@ -75,7 +76,7 @@ export const Default: Story = {
                 <input
                   id="maxHeight"
                   defaultValue="none"
-                  className="col-span-2 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-2 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
             </div>
@@ -94,7 +95,7 @@ export const Default: Story = {
 }
 
 export const Controlled: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     // open: true
 
@@ -117,7 +118,7 @@ export const Controlled: Story = {
 }
 
 export const WithForm: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Popover {...args} open={open} onOpenChange={setOpen}>
@@ -127,8 +128,8 @@ export const WithForm: Story = {
         <PopoverContent className="w-80">
           <div className="grid gap-4">
             <div className="space-y-2">
-              <h4 className="leading-none font-medium">New team member</h4>
-              <p className="text-muted-foreground text-sm">
+              <h4 className="text-heading-16">New team member</h4>
+              <p className="text-muted-foreground text-body-14">
                 Invite a new member to your team.
               </p>
             </div>
@@ -138,7 +139,7 @@ export const WithForm: Story = {
                 <input
                   id="name"
                   placeholder="John Doe"
-                  className="col-span-3 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-3 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -146,12 +147,12 @@ export const WithForm: Story = {
                 <input
                   id="email"
                   placeholder="john@example.com"
-                  className="col-span-3 h-8 w-full rounded border px-3 py-1 text-sm"
+                  className="text-body-14 col-span-3 h-8 w-full rounded border px-3 py-1"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <label htmlFor="role">Role</label>
-                <select className="col-span-3 h-8 w-full rounded border px-3 py-1 text-sm">
+                <select className="text-body-14 col-span-3 h-8 w-full rounded border px-3 py-1">
                   <option>Member</option>
                   <option>Admin</option>
                   <option>Owner</option>
@@ -164,4 +165,30 @@ export const WithForm: Story = {
       </Popover>
     )
   },
+}
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <Popover key={size}>
+          <PopoverTrigger asChild>
+            <Button variant="outline">{size}</Button>
+          </PopoverTrigger>
+          <PopoverContent size={size}>
+            <div className="grid gap-2">
+              <h3 className="text-heading-16">Dimensi</h3>
+              <p className="text-body-12 text-text-secondary">
+                Atur dimensi untuk layer ini.
+              </p>
+            </div>
+            <label className="text-label-14 grid gap-1">
+              Lebar
+              <Input size={size} defaultValue="100%" />
+            </label>
+          </PopoverContent>
+        </Popover>
+      ))}
+    </div>
+  ),
 }

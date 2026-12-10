@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { PanelLeft, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
+import { RiLayoutLeftLine as PanelLeft, RiArrowUpSLine as ChevronUp, RiArrowDownSLine as ChevronDown, RiExpandUpDownLine as ChevronsUpDown } from '@remixicon/react'
 
 import { cn } from "@/lib/utils";
 

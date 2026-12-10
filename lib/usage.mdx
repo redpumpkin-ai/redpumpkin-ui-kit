@@ -1,0 +1,22 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+import usage from '../rules/component-usage.md?raw'
+import selection from '../rules/component-selection.md?raw'
+import tokens from '../rules/design-tokens.md?raw'
+import accessibility from '../rules/accessibility.md?raw'
+import ux from '../rules/ux-patterns.md?raw'
+import { Button } from './components/ui/button'
+import { RiAddLine } from '@remixicon/react'
+
+<Meta title="Foundations/Usage Rules" />
+
+<Markdown>{usage}</Markdown>
+
+<div className="bg-background text-foreground flex items-center gap-2 rounded-lg border p-4">
+  <Button type="button" variant="outline">Batal</Button>
+  <Button type="button" leadingIcon={<RiAddLine aria-hidden="true" />}>Tambah anggota</Button>
+</div>
+
+<Markdown>{selection}</Markdown>
+<Markdown>{tokens}</Markdown>
+<Markdown>{accessibility}</Markdown>
+<Markdown>{ux}</Markdown>

@@ -1,5 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import userEvent from '@testing-library/user-event'
+import {
+  RiRobot2Fill,
+  RiBookOpenFill,
+  RiBarChartFill,
+  RiFlowChart,
+  RiChat3Fill,
+  RiShieldCheckFill,
+  RiSparkling2Fill,
+} from '@remixicon/react'
 import {
   NavigationMenu,
   NavigationMenuList,
@@ -8,7 +16,9 @@ import {
   NavigationMenuTrigger,
   NavigationMenuLink,
   NavigationMenuIndicator,
+  NavigationMenuLinkItem,
   NavigationMenuViewport,
+  navigationMenuTriggerStyle,
 } from './navigation-menu'
 
 const meta = {
@@ -21,6 +31,7 @@ const meta = {
     NavigationMenuTrigger,
     NavigationMenuLink,
     NavigationMenuIndicator,
+    NavigationMenuLinkItem,
     NavigationMenuViewport,
   },
   tags: ['autodocs'],
@@ -33,63 +44,105 @@ export default meta
 
 type Story = StoryObj<typeof NavigationMenu>
 
-export const Default: Story = {
-  render: () => (
-    <div className="max-w-xl">
-      <NavigationMenu>
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Learn</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px]">
-                <li>
-                  <NavigationMenuLink href="#">Introduction</NavigationMenuLink>
-                </li>
-                <li>
-                  <NavigationMenuLink href="#">Installation</NavigationMenuLink>
-                </li>
-                <li>
-                  <NavigationMenuLink href="#">Usage</NavigationMenuLink>
-                </li>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px]">
-                <li>
-                  <NavigationMenuLink href="#">Button</NavigationMenuLink>
-                </li>
-                <li>
-                  <NavigationMenuLink href="#">Card</NavigationMenuLink>
-                </li>
-                <li>
-                  <NavigationMenuLink href="#">Dialog</NavigationMenuLink>
-                </li>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink href="#">Docs</NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-        <NavigationMenuIndicator />
-        <NavigationMenuViewport />
-      </NavigationMenu>
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    const triggers = Array.from(
-      canvasElement.querySelectorAll('[data-slot="navigation-menu-trigger"]')
-    )
-    const first = triggers[0] as HTMLElement | undefined
-    if (first) {
-      first.focus()
-      await userEvent.keyboard('{Enter}')
-      await userEvent.keyboard('{ArrowRight}')
-      await userEvent.keyboard('{ArrowLeft}')
-      await userEvent.keyboard('{Escape}')
-    }
+const links = [
+  {
+    title: 'AI Agent',
+    description: 'Otomasi tugas tim dengan agent yang bisa memakai tools.',
+    icon: RiRobot2Fill,
+    href: '#ai-agent',
   },
+  {
+    title: 'Knowledge Base',
+    description: 'Chunk dan index dokumen untuk jawaban yang akurat.',
+    icon: RiBookOpenFill,
+    href: '#knowledge-base',
+  },
+  {
+    title: 'Analytics',
+    description: 'Pantau visibilitas dan performa agent di satu tempat.',
+    icon: RiBarChartFill,
+    href: '#analytics',
+  },
+  {
+    title: 'Workflow Builder',
+    description: 'Susun alur kerja dengan node dan trigger tanpa kode.',
+    icon: RiFlowChart,
+    href: '#workflow-builder',
+  },
+  {
+    title: 'Chat Assistant',
+    description: 'Asisten percakapan untuk pelanggan dan tim internal.',
+    icon: RiChat3Fill,
+    href: '#chat-assistant',
+  },
+  {
+    title: 'Governance',
+    description: 'Kontrol akses, audit log, dan kebijakan data.',
+    icon: RiShieldCheckFill,
+    href: '#governance',
+  },
+]
+
+function LinkColumn({ items }: { items: typeof links }) {
+  return (
+    <ul className="grid content-start gap-1">
+      {items.map(({ title, description, href, icon: Icon }) => (
+        <li key={href}>
+          <NavigationMenuLinkItem
+            href={href}
+            icon={<Icon />}
+            description={description}
+          >
+            {title}
+          </NavigationMenuLinkItem>
+        </li>
+      ))}
+    </ul>
+  )
 }
+
+export const Default: Story = {
+  render: (args) => (
+    <NavigationMenu {...args}>
+      <NavigationMenuList>
+        <NavigationMenuItem value="produk">
+          <NavigationMenuTrigger>Produk</NavigationMenuTrigger>
+          <NavigationMenuContent layout="grid">
+            <LinkColumn items={links.slice(0, 3)} />
+            <LinkColumn items={links.slice(3)} />
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem value="solusi">
+          <NavigationMenuTrigger>Solusi</NavigationMenuTrigger>
+          <NavigationMenuContent layout="featured">
+            <NavigationMenuLink
+              href="#platform"
+              className="bg-muted justify-end gap-1.5 rounded-[6px] p-4"
+            >
+              <RiSparkling2Fill aria-hidden="true" />
+              <span className="text-body-16 font-medium">
+                Redpumpkin AI Platform
+              </span>
+              <span className="text-body-12 text-text-secondary">
+                Bangun, jalankan, dan pantau agent AI untuk tim enterprise.
+              </span>
+            </NavigationMenuLink>
+            <LinkColumn items={links.slice(0, 3)} />
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        {['Harga', 'Dokumentasi', 'Blog'].map((label) => (
+          <NavigationMenuItem key={label}>
+            <NavigationMenuLink
+              className={navigationMenuTriggerStyle()}
+              href={'#' + label.toLowerCase()}
+            >
+              {label}
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
+  ),
+}
+export const Grid: Story = { ...Default, args: { defaultValue: 'produk' } }
+export const Featured: Story = { ...Default, args: { defaultValue: 'solusi' } }

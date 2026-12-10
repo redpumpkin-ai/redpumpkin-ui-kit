@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Home, BookOpen, Settings, Plus, LogOut } from "lucide-react";
+import { RiHomeLine as Home, RiBookOpenLine as BookOpen, RiSettings3Line as Settings, RiAddLine as Plus, RiLogoutBoxLine as LogOut } from '@remixicon/react'
 
 import {
     Sidebar,

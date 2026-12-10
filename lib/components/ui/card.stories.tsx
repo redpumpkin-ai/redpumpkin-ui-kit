@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useState } from 'react'
+import workflow from 'remixicon/icons/Development/git-merge-fill.svg'
+import { Button } from './button'
 import {
+  ActionCard,
   Card,
   CardAction,
   CardContent,
@@ -37,17 +41,38 @@ export const Default: Story = {
   render: (args) => (
     <Card {...args}>
       <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card Description</CardDescription>
+        <CardTitle>Project settings</CardTitle>
+        <CardDescription>
+          Kelola informasi dan preferensi project.
+        </CardDescription>
       </CardHeader>
-      <CardContent>
-        <p>Card Content</p>
-        <p>Card Content</p>
-        <p>Card Content</p>
-      </CardContent>
+      <CardContent>Atur nama dan deskripsi project.</CardContent>
       <CardFooter>
-        <p>Card Footer</p>
+        <Button variant="ghost">Batal</Button>
+        <Button>Simpan</Button>
       </CardFooter>
     </Card>
   ),
+}
+
+export const Action: Story = {
+  render: function Example() {
+    const [selected, setSelected] = useState(false)
+    return (
+      <ActionCard
+        color="purple"
+        title="Workflow"
+        description="Bulk run a Workflow"
+        aria-pressed={selected}
+        className="aria-pressed:border-ring w-64"
+        onClick={() => setSelected(!selected)}
+        icon={
+          <span
+            className="size-4 bg-current"
+            style={{ mask: `url("${workflow}") center / contain no-repeat` }}
+          />
+        }
+      />
+    )
+  },
 }

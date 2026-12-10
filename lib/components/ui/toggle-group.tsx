@@ -19,7 +19,8 @@ function ToggleGroup({
   className,
   variant,
   size,
-  spacing = 0,
+  spacing = variant === 'outline' ? 0 : 1,
+  style,
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
@@ -29,12 +30,13 @@ function ToggleGroup({
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
+      data-orientation={props.orientation ?? 'horizontal'}
       data-variant={variant}
       data-size={size}
       data-spacing={spacing}
-      style={{ '--gap': spacing } as React.CSSProperties}
+      style={{ gap: `calc(var(--spacing, 0.25rem) * ${spacing})`, ...style }}
       className={cn(
-        'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=default]:data-[variant=outline]:shadow-xs',
+        'group/toggle-group flex w-fit items-center rounded-[8px] data-[orientation=vertical]:flex-col',
         className
       )}
       {...props}
@@ -67,8 +69,12 @@ function ToggleGroupItem({
           variant: context.variant || variant,
           size: context.size || size,
         }),
-        'w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10',
-        'data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l',
+        'relative shrink-0 focus-visible:z-10',
+        context.spacing === 0 && [
+          'rounded-none group-data-[orientation=horizontal]/toggle-group:first:rounded-s-[8px] group-data-[orientation=horizontal]/toggle-group:last:rounded-e-[8px]',
+          'group-data-[orientation=vertical]/toggle-group:first:rounded-t-[8px] group-data-[orientation=vertical]/toggle-group:last:rounded-b-[8px]',
+          'data-[variant=outline]:not-first:group-data-[orientation=horizontal]/toggle-group:-ms-px data-[variant=outline]:not-first:group-data-[orientation=vertical]/toggle-group:-mt-px',
+        ],
         className
       )}
       {...props}

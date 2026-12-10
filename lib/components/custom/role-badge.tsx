@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { colorWithOpacity } from "@/lib/main";
+import { colorWithOpacity } from "@/lib/utils/color";
 import { Badge, type BadgeProps } from "./badge";
 
 export function RoleBadge(props: BadgeProps) {

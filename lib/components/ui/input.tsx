@@ -1,76 +1,66 @@
-import * as React from 'react'
-import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { RiEyeLine, RiEyeOffLine } from '@remixicon/react'
 import type { AnyFieldApi } from '@tanstack/form-core'
-import { cn } from '../../utils'
+import * as React from 'react'
 
-interface InputProps extends React.ComponentProps<'input'> {
+import { cn } from '@/lib/utils'
+
+function Input({
+  field,
+  className,
+  size = 'default',
+  type,
+  ...props
+}: Omit<React.ComponentProps<'input'>, 'size'> & {
   field?: AnyFieldApi
-  type?: string
-}
-
-/**
- * Enhanced Input component with password visibility toggle functionality
- * Preserves all existing functionality while adding eye icon toggle for password fields
- */
-function Input({ field, className, type, ...props }: InputProps) {
-  const [showPassword, setShowPassword] = useState(false)
-  const isPasswordType = type === 'password'
-
-  // Determine the actual input type based on password visibility state
-  const getInputType = () => {
-    // if (type === 'number') return 'text'
-    if (isPasswordType) return showPassword ? 'text' : 'password'
-    return type
-  }
-
-  /**
-   * Toggle password visibility state
-   */
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword)
-  }
-
+  size?: 'sm' | 'default' | 'lg' | number
+}) {
+  const [visible, setVisible] = React.useState(false)
+  const password = type === 'password'
+  const input = (
+    <input
+      type={password && visible ? 'text' : type}
+      value={field?.state.value}
+      onChange={
+        field
+          ? (event) =>
+              field.handleChange(
+                type === 'number'
+                  ? Number(event.target.value)
+                  : event.target.value
+              )
+          : undefined
+      }
+      size={typeof size === 'number' ? size : undefined}
+      data-slot="input"
+      className={cn(
+        'border-input bg-field-background placeholder:text-text-tertiary hover:border-field-hover focus-visible:border-field-focus focus-visible:ring-field-focus aria-invalid:border-field-error aria-invalid:focus-visible:ring-field-error file:text-foreground file:text-button-14 selection:bg-primary selection:text-primary-foreground w-full min-w-0 rounded-[12px] border px-3 outline-none file:h-7 file:border-0 file:bg-transparent focus-visible:ring-1 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50',
+        {
+          sm: 'text-body-12 h-8',
+          default: 'text-body-14 h-9',
+          lg: 'text-body-16 h-10',
+        }[typeof size === 'number' ? 'default' : size],
+        password && 'pr-10',
+        className
+      )}
+      {...props}
+    />
+  )
+  if (!password && !field) return input
   return (
     <div className="relative w-full">
       <div className="relative">
-        <input
-          type={getInputType()}
-          data-slot="input"
-          className={cn(
-            'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base transition-[color] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-            'focus-visible:border-ring focus-visible:ring-ring/25 focus-visible:ring-[3.5px]',
-            'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/20 aria-invalid:border-destructive',
-            isPasswordType && 'pr-10', // Add right padding for password toggle icon
-            className
-          )}
-          value={field?.state.value}
-          onChange={(e) => {
-            if (type === 'number') {
-              const value = Number(e.target.value)
-              if (!isNaN(value)) {
-                field?.handleChange(value)
-              }
-            } else {
-              field?.handleChange(e.target.value)
-            }
-          }}
-          {...props}
-        />
-
-        {/* Password visibility toggle button */}
-        {isPasswordType && (
+        {input}
+        {password && (
           <button
             type="button"
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-sm text-neutral-500 transition-colors hover:text-neutral-700 focus:outline-none dark:text-neutral-400 dark:hover:text-neutral-200"
-            onClick={togglePasswordVisibility}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
-            tabIndex={-1} // Prevent tab focus, use mouse/touch only
+            aria-label={visible ? 'Hide password' : 'Show password'}
+            onClick={() => setVisible(!visible)}
+            className="text-text-secondary absolute top-1/2 right-3 -translate-y-1/2"
           >
-            {showPassword ? (
-              <EyeOff className="h-4 w-4" />
+            {visible ? (
+              <RiEyeOffLine className="size-4" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <RiEyeLine className="size-4" />
             )}
           </button>
         )}
@@ -85,7 +75,7 @@ function InputInfo({ field }: { field: AnyFieldApi }) {
     <>
       {field.state.meta.isTouched && !field.state.meta.isValid ? (
         <ul className="mt-1 list-inside list-disc">
-          {field.state.meta.errors.map((e: any, key: number) => (
+          {field.state.meta.errors.map((e, key: number) => (
             <li key={key} className="text-destructive text-sm font-medium">
               {e ? e.message || e : null}
             </li>

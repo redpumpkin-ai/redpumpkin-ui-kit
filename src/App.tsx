@@ -34,7 +34,7 @@ function Section({
 }) {
     return (
         <section className="space-y-3">
-            <h2 className="text-1xl font-semibold tracking-tight">{title}</h2>
+            <h2 className="text-heading-24">{title}</h2>
             <Separator />
             <div className="flex flex-wrap items-center gap-4">{children}</div>
         </section>
@@ -64,10 +64,10 @@ function MainContent() {
         <div className="bg-background-default text-foreground">
             <div className="grid gap-6">
                 <header className="space-y-1">
-                    <h1 className="text-3xl font-medium tracking-tight">
+                    <h1 className="text-heading-40">
                         Redpumpkin UI Kit
                     </h1>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-muted-foreground text-body-14">
                         A comprehensive component library for building modern web
                         applications.
                     </p>
@@ -114,7 +114,7 @@ function MainContent() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-muted-foreground text-sm">
+                            <p className="text-muted-foreground text-body-14">
                                 Your new project will be deployed to Vercel.
                             </p>
                         </CardContent>

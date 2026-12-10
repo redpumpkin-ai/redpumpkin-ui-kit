@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { Tag } from './tag'
-import { X } from 'lucide-react'
+import { Badge, Tag } from './badge'
+import { RiCloseLine } from '@remixicon/react'
 
 const meta: Meta<typeof Tag> = {
   title: 'UI/Tag',
   component: Tag,
+  subcomponents: { Badge },
   tags: ['autodocs'],
   args: {
     children: 'Badges label',
@@ -208,7 +209,7 @@ export const WithIcon: Story = {
     children: (
       <div className="flex items-center gap-1">
         <span>Badges label</span>
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </div>
     ),
   },
