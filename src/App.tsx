@@ -17,7 +17,7 @@ import {
   AlertDescription,
   Separator,
 } from '@/lib/main'
-import { Terminal } from 'lucide-react'
+import { RiCircleFill, RiTerminalLine } from '@remixicon/react'
 
 function Section({
   title,
@@ -28,7 +28,7 @@ function Section({
 }) {
   return (
     <section className="space-y-4">
-      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="text-heading-24">{title}</h2>
       <Separator />
       <div className="flex flex-wrap items-center gap-4">{children}</div>
     </section>
@@ -40,10 +40,10 @@ function App() {
     <div className="bg-background-default text-foreground min-h-screen p-8 font-sans">
       <div className="mx-auto max-w-4xl space-y-12">
         <header className="space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">
+          <h1 className="text-heading-40">
             RedPumpkin UI Kit
           </h1>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-body-18">
             A comprehensive component library for building modern web
             applications.
           </p>
@@ -60,7 +60,7 @@ function App() {
           <Button size="lg">Large</Button>
           <Button size="icon">
             <span className="sr-only">Icon</span>
-            <div className="h-4 w-4 rounded-full bg-current" />
+            <RiCircleFill className="size-4" aria-hidden="true" />
           </Button>
         </Section>
 
@@ -90,7 +90,7 @@ function App() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-body-14">
                 Your new project will be deployed to Vercel.
               </p>
             </CardContent>
@@ -113,14 +113,14 @@ function App() {
 
         <Section title="Alerts">
           <Alert>
-            <Terminal className="h-4 w-4" />
+            <RiTerminalLine className="h-4 w-4" />
             <AlertTitle>Heads up!</AlertTitle>
             <AlertDescription>
               You can add components to your app using the cli.
             </AlertDescription>
           </Alert>
           <Alert variant="destructive">
-            <Terminal className="h-4 w-4" />
+            <RiTerminalLine className="h-4 w-4" />
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>
               Your session has expired. Please log in again.

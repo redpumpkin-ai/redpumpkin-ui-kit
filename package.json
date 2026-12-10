@@ -4,7 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "bin",
+    "eslint",
+    "rules",
+    "skills",
+    "AGENTS.md",
+    "docs/design-system-mappings.md"
   ],
   "main": "./dist/redpumpkin-ui-kit.umd.js",
   "module": "./dist/redpumpkin-ui-kit.es.js",
@@ -15,7 +21,9 @@
       "import": "./dist/redpumpkin-ui-kit.es.js",
       "require": "./dist/redpumpkin-ui-kit.umd.js"
     },
-    "./style.css": "./dist/redpumpkin-ui-kit.css"
+    "./style.css": "./dist/redpumpkin-ui-kit.css",
+    "./eslint": "./eslint/index.js",
+    "./rules/*": "./rules/*"
   },
   "scripts": {
     "dev": "vite",
@@ -27,7 +35,9 @@
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "prebuild-storybook": "npm run quality:storybook",
     "build-storybook": "storybook build",
-    "quality:storybook": "node scripts/check-stories.mjs"
+    "quality:storybook": "node scripts/check-stories.mjs",
+    "prepack": "npm run build",
+    "test:governance": "node --test scripts/governance.test.mjs"
   },
   "peerDependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
@@ -60,23 +70,33 @@
     "react-dom": "^19.2.0"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/view": "^6.44.2",
     "@hookform/resolvers": "^5.2.2",
+    "@lezer/highlight": "^1.2.5",
+    "@remixicon/react": "^4.9.0",
     "@tailwindcss/vite": "^4.1.17",
+    "@uiw/react-codemirror": "^4.25.14",
+    "border-beam": "^1.4.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
-    "lucide-react": "^0.554.0",
     "next-themes": "^0.4.6",
     "react-day-picker": "^9.11.1",
     "react-hook-form": "^7.66.1",
     "react-resizable-panels": "^3.0.6",
     "recharts": "^2.15.4",
+    "remixicon": "^4.9.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.17",
+    "thinking-orbs": "^0.3.2",
     "vaul": "^1.1.2",
     "zod": "^4.1.12"
   },
@@ -106,5 +126,8 @@
     "typescript-eslint": "^8.46.3",
     "vite": "^7.2.2",
     "vite-plugin-dts": "^4.5.4"
+  },
+  "bin": {
+    "redpumpkin-ui-kit": "bin/redpumpkin-ui-kit.js"
   }
 }

@@ -1,9 +1,11 @@
+import { useId, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
-import userEvent from '@testing-library/user-event'
+import { useArgs } from 'storybook/preview-api'
 import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetBody,
   SheetDescription,
   SheetFooter,
   SheetHeader,
@@ -11,11 +13,105 @@ import {
   SheetTrigger,
 } from './sheet'
 import { Button } from './button'
+import { Input } from './input'
+import { Label } from './label'
+
+type Props = React.ComponentProps<typeof Sheet> &
+  Pick<
+    React.ComponentProps<typeof SheetContent>,
+    'side' | 'size' | 'showCloseButton'
+  > & { showFooter: boolean }
+
+function TicketSheet({
+  side,
+  size,
+  showFooter,
+  showCloseButton,
+  ...props
+}: Props) {
+  const id = useId()
+  const [contact, setContact] = useState({
+    name: 'Cad',
+    email: 'cad@redpumpkin.ai',
+  })
+  return (
+    <Sheet {...props}>
+      <SheetTrigger asChild>
+        <Button>Buka detail tiket</Button>
+      </SheetTrigger>
+      <SheetContent side={side} size={size} showCloseButton={showCloseButton}>
+        <SheetHeader>
+          <SheetTitle>Detail tiket</SheetTitle>
+          <SheetDescription>
+            SYNC-142 · Webhook GitHub gagal mengirim status ke tiket.
+          </SheetDescription>
+        </SheetHeader>
+        <SheetBody>
+          <form
+            id={id}
+            className="grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const data = new FormData(event.currentTarget)
+              setContact({
+                name: String(data.get('name')),
+                email: String(data.get('email')),
+              })
+              props.onOpenChange?.(false)
+            }}
+          >
+            <div className="grid gap-1.5">
+              <Label htmlFor={id + '-name'}>Nama</Label>
+              <Input
+                id={id + '-name'}
+                name="name"
+                defaultValue={contact.name}
+                className="text-body-14 md:text-body-14 group-data-[size=sm]/sheet:text-body-12 md:group-data-[size=sm]/sheet:text-body-12 group-data-[size=lg]/sheet:text-body-16 md:group-data-[size=lg]/sheet:text-body-16 rounded-xl shadow-none group-data-[size=lg]/sheet:h-10 group-data-[size=sm]/sheet:h-8"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor={id + '-email'}>Email</Label>
+              <Input
+                id={id + '-email'}
+                name="email"
+                type="email"
+                defaultValue={contact.email}
+                className="text-body-14 md:text-body-14 group-data-[size=sm]/sheet:text-body-12 md:group-data-[size=sm]/sheet:text-body-12 group-data-[size=lg]/sheet:text-body-16 md:group-data-[size=lg]/sheet:text-body-16 rounded-xl shadow-none group-data-[size=lg]/sheet:h-10 group-data-[size=sm]/sheet:h-8"
+              />
+            </div>
+          </form>
+        </SheetBody>
+        {showFooter && (
+          <SheetFooter>
+            <SheetClose asChild>
+              <Button
+                variant="outline"
+                size={size}
+                className="text-button-14 rounded-lg"
+              >
+                Batal
+              </Button>
+            </SheetClose>
+            <Button
+              type="submit"
+              form={id}
+              size={size}
+              className="text-button-14 rounded-lg"
+            >
+              Simpan perubahan
+            </Button>
+          </SheetFooter>
+        )}
+      </SheetContent>
+    </Sheet>
+  )
+}
 
 const meta = {
   title: 'UI/Sheet',
   component: Sheet,
   subcomponents: {
+    SheetBody,
     SheetClose,
     SheetContent,
     SheetDescription,
@@ -26,160 +122,38 @@ const meta = {
   },
   tags: ['autodocs'],
   args: {
-    open: false,
+    open: true,
+    side: 'right',
+    size: 'default',
+    showFooter: true,
+    showCloseButton: true,
   },
   argTypes: {
-    onOpenChange: { action: 'onOpenChange' },
-  },
-  parameters: {
-    controls: {
-      exclude: ['className', 'style', 'ref', 'asChild'],
+    side: {
+      control: 'inline-radio',
+      options: ['right', 'left', 'top', 'bottom'],
     },
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
   },
-} satisfies Meta<typeof Sheet>
-
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <TicketSheet
+        {...args}
+        onOpenChange={(open) => {
+          args.onOpenChange?.(open)
+          updateArgs({ open })
+        }}
+      />
+    )
+  },
+} satisfies Meta<Props>
 export default meta
-
-type Story = StoryObj<typeof Sheet>
-
-export const Default: Story = {
-  render: (args) => (
-    <Sheet {...args}>
-      <SheetTrigger asChild>
-        <Button>Open Sheet</Button>
-      </SheetTrigger>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
-          <SheetDescription>
-            Make changes to your profile here. Click save when you're done.
-          </SheetDescription>
-        </SheetHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <label htmlFor="name" className="text-right text-sm">
-              Name
-            </label>
-            <input
-              id="name"
-              defaultValue="Pedro Duarte"
-              className="col-span-3 rounded border px-3 py-2 text-sm"
-            />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <label htmlFor="username" className="text-right text-sm">
-              Username
-            </label>
-            <input
-              id="username"
-              defaultValue="@peduarte"
-              className="col-span-3 rounded border px-3 py-2 text-sm"
-            />
-          </div>
-        </div>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button type="submit">Save changes</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-  play: async ({ canvasElement }) => {
-    const buttons = Array.from(canvasElement.querySelectorAll('button'))
-    const trigger = buttons.find((b) => /open sheet/i.test(b.textContent || ''))
-    if (trigger) await userEvent.click(trigger)
-  },
-}
-
-export const Controlled: Story = {
-  args: {
-    open: true,
-  },
-  render: (args) => (
-    <Sheet {...args}>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Controlled Sheet</SheetTitle>
-          <SheetDescription>
-            This sheet is controlled with the open prop set to true by default.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button>Close</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-}
-
-export const Top: Story = {
-  render: (args) => (
-    <Sheet {...args}>
-      <SheetTrigger asChild>
-        <Button>Open Top Sheet</Button>
-      </SheetTrigger>
-      <SheetContent side="top">
-        <SheetHeader>
-          <SheetTitle>Top Sheet</SheetTitle>
-          <SheetDescription>
-            This sheet opens from the top of the screen.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button variant="outline">Close</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-}
-
-export const Left: Story = {
-  render: (args) => (
-    <Sheet {...args}>
-      <SheetTrigger asChild>
-        <Button>Open Left Sheet</Button>
-      </SheetTrigger>
-      <SheetContent side="left">
-        <SheetHeader>
-          <SheetTitle>Left Sheet</SheetTitle>
-          <SheetDescription>
-            This sheet opens from the left side of the screen.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button variant="outline">Close</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-}
-
-export const Bottom: Story = {
-  render: (args) => (
-    <Sheet {...args}>
-      <SheetTrigger asChild>
-        <Button>Open Bottom Sheet</Button>
-      </SheetTrigger>
-      <SheetContent side="bottom">
-        <SheetHeader>
-          <SheetTitle>Bottom Sheet</SheetTitle>
-          <SheetDescription>
-            This sheet opens from the bottom of the screen.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button variant="outline">Close</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-}
+type Story = StoryObj<typeof meta>
+export const Default: Story = {}
+export const Controlled: Story = { args: { open: false } }
+export const Small: Story = { args: { size: 'sm' } }
+export const Large: Story = { args: { size: 'lg' } }
+export const Left: Story = { args: { side: 'left' } }
+export const Top: Story = { args: { side: 'top' } }
+export const Bottom: Story = { args: { side: 'bottom' } }

@@ -7,7 +7,7 @@ import {
   BannerIcon,
 } from './banner'
 import { Button } from './button'
-import { BadgeCentIcon, PencilIcon } from 'lucide-react'
+import { RiCoinLine, RiPencilLine } from '@remixicon/react'
 
 const meta = {
   title: 'UI/Banner',
@@ -27,7 +27,7 @@ export const Default: Story = {
   render: () => (
     <Banner>
       <BannerIcon>
-        <BadgeCentIcon size={18} />
+        <RiCoinLine size={18} />
       </BannerIcon>
 
       <div className="gap-2">
@@ -44,7 +44,7 @@ export const Info: Story = {
   render: () => (
     <Banner variant="info">
       <BannerIcon className="border-blue-300 bg-white text-blue-600">
-        <PencilIcon size={18} />
+        <RiPencilLine size={18} />
       </BannerIcon>
 
       <div>
@@ -61,7 +61,7 @@ export const WithActions: Story = {
   render: () => (
     <Banner>
       <BannerIcon>
-        <PencilIcon size={18} />
+        <RiPencilLine size={18} />
       </BannerIcon>
 
       <div>
@@ -86,7 +86,7 @@ export const Destructive: Story = {
       <div className="flex flex-col gap-8">
         <div className="flex items-center gap-4">
           <BannerIcon>
-            <PencilIcon size={18} />
+            <RiPencilLine size={18} />
           </BannerIcon>
           <div>
             <BannerTitle>Destructive banner</BannerTitle>

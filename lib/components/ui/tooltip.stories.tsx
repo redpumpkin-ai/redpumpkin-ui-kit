@@ -1,3 +1,4 @@
+import { RiFlashlightFill } from '@remixicon/react'
 import type { Meta, StoryObj } from '@storybook/react'
 import userEvent from '@testing-library/user-event'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
@@ -11,9 +12,7 @@ const meta = {
     TooltipTrigger,
   },
   tags: ['autodocs'],
-  args: {
-    open: false,
-  },
+  args: {},
   argTypes: {
     onOpenChange: { action: 'onOpenChange' },
   },
@@ -110,8 +109,8 @@ export const WithIcon: Story = {
   render: (args) => (
     <Tooltip {...args}>
       <TooltipTrigger asChild>
-        <Button variant="outline" size="icon">
-          <span className="text-lg">⚡</span>
+        <Button variant="outline" size="icon" aria-label="Performance">
+          <RiFlashlightFill size={18} aria-hidden="true" />
         </Button>
       </TooltipTrigger>
       <TooltipContent>
@@ -133,6 +132,17 @@ export const LongContent: Story = {
           feature or functionality you're hovering over.
         </p>
       </TooltipContent>
+    </Tooltip>
+  ),
+}
+
+export const Fixed: Story = {
+  render: () => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Project</Button>
+      </TooltipTrigger>
+      <TooltipContent width="fixed">Tambahkan project</TooltipContent>
     </Tooltip>
   ),
 }

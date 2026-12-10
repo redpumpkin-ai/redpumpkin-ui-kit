@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/utils'
 import { Tag } from './badge'
 
@@ -53,7 +53,7 @@ const FeedItem = React.forwardRef<HTMLDivElement, FeedItemProps>(
               )}
             >
               {isActive ? (
-                <Check className="h-3 w-3 shrink-0 text-white" />
+                <RiCheckLine className="h-3 w-3 shrink-0 text-white" />
               ) : (
                 <div className="bg-border size-3 shrink-0 rounded-full" />
               )}
@@ -68,7 +68,7 @@ const FeedItem = React.forwardRef<HTMLDivElement, FeedItemProps>(
           <div className="flex w-full shrink-0 items-start gap-3">
             {alignBadges === 'vertical' ? (
               <div className="flex min-h-px min-w-px shrink-0 grow basis-0 flex-col items-start gap-2">
-                <p className="text-foreground text-base leading-tight font-medium tracking-tight wrap-break-word whitespace-normal">
+                <p className="text-foreground text-heading-16 wrap-break-word whitespace-normal">
                   {header}
                 </p>
                 {badge && (
@@ -84,7 +84,7 @@ const FeedItem = React.forwardRef<HTMLDivElement, FeedItemProps>(
               </div>
             ) : (
               <div className="flex min-h-px min-w-px shrink-0 grow basis-0 items-center gap-2 overflow-clip">
-                <p className="text-foreground text-base leading-tight font-medium tracking-tight whitespace-nowrap">
+                <p className="text-foreground text-heading-16 whitespace-nowrap">
                   {header}
                 </p>
                 {badge && (
@@ -100,7 +100,7 @@ const FeedItem = React.forwardRef<HTMLDivElement, FeedItemProps>(
               </div>
             )}
             {timestamp && (
-              <p className="text-muted-foreground text-xs tracking-tight whitespace-nowrap">
+              <p className="text-muted-foreground text-body-12 whitespace-nowrap">
                 {timestamp}
               </p>
             )}
@@ -108,7 +108,7 @@ const FeedItem = React.forwardRef<HTMLDivElement, FeedItemProps>(
 
           {/* Detail text */}
           {detail && (
-            <p className="text-muted-foreground w-full text-sm leading-relaxed tracking-tight">
+            <p className="text-muted-foreground w-full text-body-14">
               {detail}
             </p>
           )}

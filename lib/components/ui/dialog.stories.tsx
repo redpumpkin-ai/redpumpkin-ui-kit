@@ -1,3 +1,4 @@
+import { Input } from './input'
 import type { Meta, StoryObj } from '@storybook/react'
 import * as React from 'react'
 import userEvent from '@testing-library/user-event'
@@ -44,7 +45,7 @@ export default meta
 type Story = StoryObj<typeof Dialog>
 
 export const Default: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
 
     return (
@@ -80,7 +81,7 @@ export const Default: Story = {
 }
 
 export const Controlled: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     // open: true
 
@@ -109,7 +110,7 @@ export const Controlled: Story = {
 }
 
 export const WithCustomContent: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
 
     return (
@@ -126,23 +127,23 @@ export const WithCustomContent: Story = {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <label htmlFor="name" className="text-right text-sm">
+              <label htmlFor="name" className="text-body-14 text-right">
                 Name
               </label>
               <input
                 id="name"
                 defaultValue="Pedro Duarte"
-                className="col-span-3 rounded border px-3 py-2 text-sm"
+                className="text-body-14 col-span-3 rounded border px-3 py-2"
               />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
-              <label htmlFor="username" className="text-right text-sm">
+              <label htmlFor="username" className="text-body-14 text-right">
                 Username
               </label>
               <input
                 id="username"
                 defaultValue="@peduarte"
-                className="col-span-3 rounded border px-3 py-2 text-sm"
+                className="text-body-14 col-span-3 rounded border px-3 py-2"
               />
             </div>
           </div>
@@ -156,7 +157,7 @@ export const WithCustomContent: Story = {
 }
 
 export const WithoutCloseButton: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
 
     return (
@@ -181,4 +182,35 @@ export const WithoutCloseButton: Story = {
       </Dialog>
     )
   },
+}
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <Dialog key={size}>
+          <DialogTrigger asChild>
+            <Button variant="outline">{size}</Button>
+          </DialogTrigger>
+          <DialogContent size={size}>
+            <DialogHeader>
+              <DialogTitle>Edit profil</DialogTitle>
+              <DialogDescription>
+                Ubah informasi profil Anda di sini.
+              </DialogDescription>
+            </DialogHeader>
+            <label className="text-label-14 grid gap-1">
+              Nama
+              <Input size={size} defaultValue="Cad" />
+            </label>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button size={size}>Simpan perubahan</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      ))}
+    </div>
+  ),
 }

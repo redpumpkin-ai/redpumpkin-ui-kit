@@ -22,3 +22,8 @@ export const Default: Story = {}
 export const Password: Story = {
   args: { type: 'password', placeholder: 'Password' },
 }
+
+export const Compact: Story = { args: { size: 'sm' } }
+export const Invalid: Story = {
+  args: { 'aria-invalid': true, defaultValue: 'cad@' },
+}

@@ -1,13 +1,59 @@
 import * as React from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
+import chevron from 'remixicon/icons/Arrows/arrow-down-s-line.svg'
+import check from 'remixicon/icons/System/check-line.svg'
 
 import { cn } from '@/lib/utils'
 
+type SelectSize = 'sm' | 'default' | 'lg'
+type SelectRadius = 'none' | 'small' | 'default' | 'large' | 'full'
+const SizeContext = React.createContext<SelectSize>('default')
+const RadiusContext = React.createContext<SelectRadius>('large')
+const triggerSize = {
+  sm: 'h-8 text-body-12',
+  default:
+    'h-9 text-body-14',
+  lg: 'h-10 text-body-16',
+}
+const optionSize = {
+  sm: 'min-h-7 text-body-12',
+  default:
+    'min-h-8 text-body-14',
+  lg: 'min-h-9 text-body-16',
+}
+const radii = {
+  none: 'rounded-none',
+  small: 'rounded-[4px]',
+  default: 'rounded-[8px]',
+  large: 'rounded-[12px]',
+  full: 'rounded-full',
+}
+type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root> & {
+  size?: SelectSize
+  rounded?: SelectRadius
+}
 function Select({
+  size = 'default',
+  rounded = 'large',
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Root>) {
-  return <SelectPrimitive.Root data-slot="select" {...props} />
+}: SelectProps) {
+  return (
+    <SizeContext.Provider value={size}>
+      <RadiusContext.Provider value={rounded}>
+        <SelectPrimitive.Root data-slot="select" {...props} />
+      </RadiusContext.Provider>
+    </SizeContext.Provider>
+  )
+}
+
+function SelectGlyph({ src, className }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('block size-4 shrink-0 bg-current', className)}
+      style={{ mask: `url("${src}") center / contain no-repeat` }}
+    />
+  )
 }
 
 function SelectGroup({
@@ -24,25 +70,32 @@ function SelectValue({
 
 function SelectTrigger({
   className,
-  size = 'default',
+  size,
+  rounded,
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
-  size?: 'sm' | 'default'
+  size?: SelectSize
+  rounded?: SelectRadius
 }) {
+  const rootSize = React.useContext(SizeContext)
+  const rootRadius = React.useContext(RadiusContext)
+  const resolvedSize = size ?? rootSize
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      data-size={size}
+      data-size={resolvedSize}
       className={cn(
-        "border-input data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "bg-card text-foreground border-input data-[placeholder]:text-muted-foreground flex w-fit items-center justify-between gap-2 border px-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 hover:enabled:border-neutral-200 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-700 aria-invalid:focus-visible:outline-red-700 data-[state=open]:outline-2 data-[state=open]:-outline-offset-2 data-[state=open]:outline-blue-500 dark:focus-visible:outline-blue-600 dark:hover:enabled:border-neutral-700 dark:aria-invalid:border-red-300 dark:aria-invalid:focus-visible:outline-red-300 dark:data-[state=open]:outline-blue-600 [&_[data-slot=select-value]]:truncate [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        triggerSize[resolvedSize],
+        radii[rounded ?? rootRadius],
         className
       )}
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="size-4 opacity-50" />
+      <SelectPrimitive.Icon className="text-muted-foreground shrink-0 [[data-state=open]>&]:rotate-180">
+        <SelectGlyph src={chevron} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -51,20 +104,30 @@ function SelectTrigger({
 function SelectContent({
   className,
   children,
+  rounded,
+  sideOffset = 8,
   position = 'popper',
   align = 'center',
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Content>) {
+}: React.ComponentProps<typeof SelectPrimitive.Content> & {
+  rounded?: SelectRadius
+}) {
+  const rootRadius = React.useContext(RadiusContext)
+  const radius = rounded ?? rootRadius
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border shadow-md',
-          position === 'popper' &&
-            'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+          'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto border',
+          radius === 'full'
+            ? 'rounded-[16px]'
+            : radius === 'default'
+              ? 'rounded-[12px]'
+              : radii[radius],
           className
         )}
+        sideOffset={sideOffset}
         position={position}
         align={align}
         {...props}
@@ -72,9 +135,9 @@ function SelectContent({
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
           className={cn(
-            'p-1',
+            'space-y-1 p-1',
             position === 'popper' &&
-              'h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)] scroll-my-1'
+              'w-full min-w-[var(--radix-select-trigger-width)] scroll-my-1'
           )}
         >
           {children}
@@ -92,7 +155,10 @@ function SelectLabel({
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)}
+      className={cn(
+        'text-muted-foreground px-2 py-1.5 text-body-12',
+        className
+      )}
       {...props}
     />
   )
@@ -103,18 +169,20 @@ function SelectItem({
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Item>) {
+  const size = React.useContext(SizeContext)
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-default items-center gap-2 rounded-[8px] pr-8 pl-2 outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        optionSize[size],
         className
       )}
       {...props}
     >
-      <span className="absolute right-2 flex size-3.5 items-center justify-center">
+      <span className="absolute right-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon className="size-4" />
+          <SelectGlyph src={check} />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -129,7 +197,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn('bg-border pointer-events-none -mx-1 my-1 h-px', className)}
+      className={cn('bg-border pointer-events-none h-px', className)}
       {...props}
     />
   )
@@ -148,7 +216,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronUpIcon className="size-4" />
+      <SelectGlyph src={chevron} className="rotate-180" />
     </SelectPrimitive.ScrollUpButton>
   )
 }
@@ -166,7 +234,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronDownIcon className="size-4" />
+      <SelectGlyph src={chevron} />
     </SelectPrimitive.ScrollDownButton>
   )
 }
@@ -183,3 +251,5 @@ export {
   SelectTrigger,
   SelectValue,
 }
+
+export type { SelectProps, SelectSize, SelectRadius }

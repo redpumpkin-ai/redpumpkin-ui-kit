@@ -2,19 +2,42 @@
 
 import * as React from 'react'
 import * as TabsPrimitive from '@radix-ui/react-tabs'
-
 import { cn } from '@/lib/utils'
+
+type TabsVariant = 'segmented' | 'pill'
+type TabsSize = 'sm' | 'default' | 'lg'
+type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
+  variant?: TabsVariant
+  size?: TabsSize
+}
+
+const triggerSizes = {
+  sm: 'h-[26px] text-body-12 [--tabs-icon:12px]',
+  default: 'h-[30px] text-body-14 [--tabs-icon:16px]',
+  lg: 'h-[34px] text-body-16 [--tabs-icon:20px]',
+}
+const VariantContext = React.createContext<TabsVariant>('segmented')
+const SizeContext = React.createContext<TabsSize>('default')
 
 function Tabs({
   className,
+  variant = 'segmented',
+  size = 'default',
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Root>) {
+}: TabsProps) {
   return (
-    <TabsPrimitive.Root
-      data-slot="tabs"
-      className={cn('flex flex-col gap-2', className)}
-      {...props}
-    />
+    <VariantContext.Provider value={variant}>
+      <SizeContext.Provider value={size}>
+        <TabsPrimitive.Root
+          data-slot="tabs"
+          className={cn(
+            'flex min-w-0 flex-col gap-4 data-[orientation=vertical]:flex-row',
+            className
+          )}
+          {...props}
+        />
+      </SizeContext.Provider>
+    </VariantContext.Provider>
   )
 }
 
@@ -22,11 +45,16 @@ function TabsList({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  const variant = React.useContext(VariantContext)
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
+      data-variant={variant}
       className={cn(
-        'bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]',
+        'inline-flex w-fit shrink-0 items-center self-start data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+        variant === 'segmented'
+          ? 'bg-secondary inset-ring-border rounded-xl p-[3px] inset-ring'
+          : 'gap-1',
         className
       )}
       {...props}
@@ -38,11 +66,17 @@ function TabsTrigger({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  const variant = React.useContext(VariantContext)
+  const size = React.useContext(SizeContext)
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "data-[state=active]:bg-background dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1 whitespace-nowrap transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-400 disabled:pointer-events-none disabled:opacity-50 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start dark:focus-visible:outline-neutral-600 [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-[var(--tabs-icon)]',
+        triggerSizes[size],
+        variant === 'pill'
+          ? 'hover:bg-secondary data-[state=active]:bg-accent'
+          : 'data-[state=active]:bg-background dark:data-[state=active]:bg-accent data-[state=active]:inset-ring-border data-[state=active]:inset-ring',
         className
       )}
       {...props}
@@ -57,10 +91,13 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn('flex-1 outline-none', className)}
+      className={cn(
+        'bg-card text-card-foreground focus-visible:outline-ring min-w-0 flex-1 rounded-lg border p-6 focus-visible:outline-2',
+        className
+      )}
       {...props}
     />
   )
 }
-
 export { Tabs, TabsList, TabsTrigger, TabsContent }
+export type { TabsProps, TabsSize, TabsVariant }

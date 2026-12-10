@@ -17,3 +17,5 @@ export default meta
 type Story = StoryObj<typeof Kbd>
 
 export const Default: Story = {}
+
+export const Secondary: Story = { args: { variant: 'secondary', size: 'sm' } }

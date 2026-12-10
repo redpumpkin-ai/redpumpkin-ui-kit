@@ -8,7 +8,7 @@ const meta: Meta<typeof Calendar> = {
   tags: ['autodocs'],
   args: {
     mode: 'single',
-    selected: new Date(),
+
     captionLayout: 'label',
   },
   parameters: {
@@ -31,16 +31,12 @@ export const Default: Story = {}
 export const Multiple: Story = {
   args: {
     mode: 'multiple',
-    selected: [new Date()],
   },
 }
 
 export const Range: Story = {
   args: {
     mode: 'range',
-    selected: {
-      from: new Date(),
-      to: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-    },
+    size: 'sm',
   },
 }

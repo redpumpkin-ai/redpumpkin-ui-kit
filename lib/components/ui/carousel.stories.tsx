@@ -43,7 +43,7 @@ export const Default: Story = {
             <div className="p-1">
               <Card>
                 <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-4xl font-semibold">{index + 1}</span>
+                  <span className="text-heading-40">{index + 1}</span>
                 </CardContent>
               </Card>
             </div>
@@ -65,7 +65,7 @@ export const Sizes: Story = {
             <div className="p-1">
               <Card>
                 <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-3xl font-semibold">{index + 1}</span>
+                  <span className="text-heading-32">{index + 1}</span>
                 </CardContent>
               </Card>
             </div>
@@ -87,7 +87,7 @@ export const Spacing: Story = {
             <div className="p-1">
               <Card>
                 <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-2xl font-semibold">{index + 1}</span>
+                  <span className="text-heading-24">{index + 1}</span>
                 </CardContent>
               </Card>
             </div>
@@ -116,7 +116,7 @@ export const Orientation: Story = {
             <div className="p-1">
               <Card>
                 <CardContent className="flex items-center justify-center p-6">
-                  <span className="text-3xl font-semibold">{index + 1}</span>
+                  <span className="text-heading-32">{index + 1}</span>
                 </CardContent>
               </Card>
             </div>
@@ -156,7 +156,7 @@ export const WithAPI: Story = {
               <CarouselItem key={index}>
                 <Card>
                   <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-4xl font-semibold">{index + 1}</span>
+                    <span className="text-heading-40">{index + 1}</span>
                   </CardContent>
                 </Card>
               </CarouselItem>
@@ -165,7 +165,7 @@ export const WithAPI: Story = {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="text-muted-foreground py-2 text-center text-sm">
+        <div className="text-muted-foreground py-2 text-center text-body-14">
           Slide {current} of {count}
         </div>
       </div>

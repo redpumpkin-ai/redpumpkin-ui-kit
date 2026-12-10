@@ -44,7 +44,7 @@ export default meta
 type Story = StoryObj<typeof Drawer>
 
 export const Default: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Drawer {...args} open={open} onOpenChange={setOpen}>
@@ -79,8 +79,7 @@ export const Default: Story = {
 }
 
 export const Controlled: Story = {
-  render: (args) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     // open: true
 
@@ -107,7 +106,7 @@ export const Controlled: Story = {
 }
 
 export const Top: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Drawer {...args} direction="top" open={open} onOpenChange={setOpen}>
@@ -133,7 +132,7 @@ export const Top: Story = {
 }
 
 export const Left: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Drawer {...args} direction="left" open={open} onOpenChange={setOpen}>
@@ -159,7 +158,7 @@ export const Left: Story = {
 }
 
 export const Right: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [open, setOpen] = React.useState(false)
     return (
       <Drawer {...args} direction="right" open={open} onOpenChange={setOpen}>
@@ -182,4 +181,27 @@ export const Right: Story = {
       </Drawer>
     )
   },
+}
+
+export const FullHeight: Story = {
+  render: () => (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button>Buka drawer</Button>
+      </DrawerTrigger>
+      <DrawerContent snap="full">
+        <DrawerHeader>
+          <DrawerTitle>Edit nama workflow</DrawerTitle>
+          <DrawerDescription>
+            Nama ini terlihat oleh semua anggota tim.
+          </DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button>Tutup</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
 }

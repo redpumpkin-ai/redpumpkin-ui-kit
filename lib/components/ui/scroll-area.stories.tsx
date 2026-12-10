@@ -46,3 +46,19 @@ export const Default: Story = {
     </ScrollArea>
   ),
 }
+
+export const Horizontal: Story = {
+  render: () => (
+    <ScrollArea orientation="horizontal" type="always" className="w-64">
+      <div className="flex w-max gap-4 pb-4">
+        {['Brief', 'Desain', 'Implementasi', 'Pengujian', 'Rilis'].map(
+          (label) => (
+            <div key={label} className="text-label-14 rounded-lg border p-4">
+              {label}
+            </div>
+          )
+        )}
+      </div>
+    </ScrollArea>
+  ),
+}
