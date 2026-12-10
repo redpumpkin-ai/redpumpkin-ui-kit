@@ -19,9 +19,9 @@ function Switch({ className, size = 'default', ...props }: SwitchProps) {
       className={cn(
         'peer inline-flex shrink-0 items-center rounded-full border p-px transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-50',
         size === 'lg' ? 'h-6 w-10' : 'h-5 w-8',
-        'data-[state=unchecked]:border-muted-foreground data-[state=unchecked]:bg-neutral-500 data-[state=unchecked]:enabled:hover:bg-neutral-600 data-[state=unchecked]:enabled:active:bg-neutral-600 dark:data-[state=unchecked]:bg-neutral-600 dark:data-[state=unchecked]:enabled:hover:bg-neutral-500 dark:data-[state=unchecked]:enabled:active:bg-neutral-500',
-        'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:enabled:hover:border-button-primary-hover data-[state=checked]:enabled:hover:bg-button-primary-hover data-[state=checked]:enabled:active:border-button-primary-hover data-[state=checked]:enabled:active:bg-button-primary-hover',
-        'aria-invalid:focus-visible:ring-ring focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 aria-invalid:outline-2 aria-invalid:-outline-offset-2 aria-invalid:outline-red-700 aria-invalid:focus-visible:ring-2 dark:focus-visible:outline-blue-600 dark:aria-invalid:outline-red-300',
+        'border-switch-border-off bg-switch-track-off data-[state=unchecked]:enabled:hover:bg-switch-track-off-hover data-[state=unchecked]:enabled:active:bg-switch-track-off-hover',
+        'data-[state=checked]:border-switch-track-on data-[state=checked]:bg-switch-track-on data-[state=checked]:enabled:hover:border-switch-track-on-hover data-[state=checked]:enabled:hover:bg-switch-track-on-hover data-[state=checked]:enabled:active:border-switch-track-on-hover data-[state=checked]:enabled:active:bg-switch-track-on-hover',
+        'focus-visible:ring-field-focus focus-visible:ring-offset-background aria-invalid:border-field-error! forced-colors:focus-visible:outline-auto focus-visible:border-2 focus-visible:p-0 focus-visible:ring-2 focus-visible:ring-offset-2 aria-invalid:border-2 aria-invalid:p-0',
         className
       )}
       {...props}
@@ -29,7 +29,7 @@ function Switch({ className, size = 'default', ...props }: SwitchProps) {
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          'bg-gray-0 data-[state=checked]:bg-primary-foreground pointer-events-none block shrink-0 rounded-full transition-transform motion-reduce:transition-none',
+          'bg-switch-thumb-off data-[state=checked]:bg-switch-thumb-on pointer-events-none block shrink-0 rounded-full transition-transform motion-reduce:transition-none',
           size === 'lg'
             ? 'size-5 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4'
             : 'size-4 data-[state=checked]:translate-x-3 rtl:data-[state=checked]:-translate-x-3'
@@ -73,14 +73,18 @@ function SwitchField({
             disabled && 'opacity-50'
           )}
         >
-          {label && <Label htmlFor={controlId}>{label}</Label>}
+          {label && (
+            <Label htmlFor={controlId} className="text-text-primary">
+              {label}
+            </Label>
+          )}
           {description && (
             <FieldDescription
               id={descriptionId}
               className={cn(
                 props['aria-invalid'] &&
                   props['aria-invalid'] !== 'false' &&
-                  'text-destructive'
+                  'text-text-destructive'
               )}
             >
               {description}

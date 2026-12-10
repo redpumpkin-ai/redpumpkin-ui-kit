@@ -32,6 +32,11 @@ The existing UI kit names below map to their corresponding Figma roles:
 | `--button-negative`       | `button/destructive-background` |
 | `--button-negative-hover` | `button/destructive-hover`      |
 | `--border-checkbox`       | `checkbox/border`               |
+| `--border-checkbox-hover` | `checkbox/border-hover` |
+| `--checkbox-checked-background` | `checkbox/checked-background` |
+| `--checkbox-checked-background-hover` | `checkbox/checked-background-hover` |
+| `--checkbox-checked-foreground` | `checkbox/checked-foreground` |
+| `--text-destructive` | `text/destructive` |
 | `--border-input-default`  | `input`                         |
 
 Other existing aliases keep their primitive levels and mode conventions. This

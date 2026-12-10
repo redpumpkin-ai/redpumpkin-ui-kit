@@ -313,6 +313,20 @@
   --color-border-btn-white: var(--border-btn-white);
   --color-border-btn-ghost: var(--border-btn-ghost);
   --color-border-checkbox: var(--border-checkbox);
+  --color-radio-checked: var(--radio-checked);
+  --color-radio-checked-hover: var(--radio-checked-hover);
+  --color-switch-track-off: var(--switch-track-off);
+  --color-switch-track-off-hover: var(--switch-track-off-hover);
+  --color-switch-border-off: var(--switch-border-off);
+  --color-switch-track-on: var(--switch-track-on);
+  --color-switch-track-on-hover: var(--switch-track-on-hover);
+  --color-switch-thumb-on: var(--switch-thumb-on);
+  --color-switch-thumb-off: var(--switch-thumb-off);
+  --color-border-checkbox-hover: var(--border-checkbox-hover);
+  --color-checkbox-checked-background: var(--checkbox-checked-background);
+  --color-checkbox-checked-background-hover: var(--checkbox-checked-background-hover);
+  --color-checkbox-checked-foreground: var(--checkbox-checked-foreground);
+  --color-text-destructive: var(--text-destructive);
   --color-border-material-muted: var(--border-material-muted);
   --color-border-input-default: var(--border-input-default);
 
@@ -459,6 +473,20 @@
   --border-btn-white: var(--color-neutral-400);
   --border-btn-ghost: var(--color-neutral-400);
   --border-checkbox: var(--muted-foreground);
+  --radio-checked: var(--color-blue-600);
+  --radio-checked-hover: var(--color-blue-700);
+  --switch-track-off: var(--color-neutral-500);
+  --switch-track-off-hover: var(--color-neutral-600);
+  --switch-border-off: var(--muted-foreground);
+  --switch-track-on: var(--color-blue-600);
+  --switch-track-on-hover: var(--color-blue-700);
+  --switch-thumb-on: var(--color-white);
+  --switch-thumb-off: var(--color-gray-0);
+  --border-checkbox-hover: var(--foreground);
+  --checkbox-checked-background: var(--color-blue-600);
+  --checkbox-checked-background-hover: var(--color-blue-700);
+  --checkbox-checked-foreground: var(--color-white);
+  --text-destructive: var(--color-red-600);
   --border-material-muted: var(--color-neutral-300);
   --border-input-default: var(--color-gray-200);
 
@@ -575,6 +603,20 @@
   --border-btn-white: var(--color-neutral-600);
   --border-btn-ghost: var(--color-neutral-600);
   --border-checkbox: var(--muted-foreground);
+  --radio-checked: var(--color-blue-500);
+  --radio-checked-hover: var(--color-blue-400);
+  --switch-track-off: var(--color-neutral-600);
+  --switch-track-off-hover: var(--color-neutral-500);
+  --switch-border-off: var(--muted-foreground);
+  --switch-track-on: var(--color-blue-500);
+  --switch-track-on-hover: var(--color-blue-400);
+  --switch-thumb-on: var(--color-white);
+  --switch-thumb-off: var(--color-gray-0);
+  --border-checkbox-hover: var(--foreground);
+  --checkbox-checked-background: var(--color-blue-500);
+  --checkbox-checked-background-hover: var(--color-blue-400);
+  --checkbox-checked-foreground: var(--color-white);
+  --text-destructive: var(--color-red-400);
   --border-material-muted: var(--color-neutral-700);
   --border-input-default: var(--color-neutral-800);
 
