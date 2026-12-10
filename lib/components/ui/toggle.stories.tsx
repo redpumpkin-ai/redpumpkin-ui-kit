@@ -49,3 +49,5 @@ export const WithLabel: Story = {
     </div>
   ),
 }
+
+export const Full: Story = { args: { rounded: 'full', variant: 'outline' } }
