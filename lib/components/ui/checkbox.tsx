@@ -6,18 +6,23 @@ import { RiCheckLine, RiSubtractLine } from '@remixicon/react'
 
 import { cn } from '@/lib/utils'
 
-function Checkbox({
-  className,
-  size = 'default',
-  ...props
-}: React.ComponentProps<typeof CheckboxPrimitive.Root> & {
+import { Label } from './label'
+import { FieldDescription } from './field'
+
+type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
   size?: 'default' | 'lg'
-}) {
+}
+
+function Checkbox({ className, size = 'default', ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        'peer group/checkbox border-border-checkbox hover:border-foreground data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+        'peer group/checkbox inline-grid shrink-0 place-items-center rounded-[4px] border outline-none disabled:cursor-not-allowed disabled:opacity-50',
+        'border-checkbox-checked-background bg-checkbox-checked-background text-checkbox-checked-foreground enabled:hover:border-checkbox-checked-background-hover enabled:hover:bg-checkbox-checked-background-hover',
+        'data-[state=unchecked]:border-border-checkbox data-[state=unchecked]:bg-field-background data-[state=unchecked]:enabled:hover:border-border-checkbox-hover data-[state=unchecked]:enabled:hover:bg-field-background',
+        'focus-visible:ring-field-focus focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
+        'aria-invalid:border-field-error! forced-colors:focus-visible:outline-auto',
         size === 'lg' ? 'size-5 [&_svg]:size-4' : 'size-4 [&_svg]:size-3',
         className
       )}
@@ -40,4 +45,58 @@ function Checkbox({
   )
 }
 
-export { Checkbox }
+function CheckboxField({
+  label,
+  description,
+  id,
+  disabled,
+  'aria-describedby': describedBy,
+  ...props
+}: CheckboxProps & { label?: React.ReactNode; description?: React.ReactNode }) {
+  const generatedId = React.useId()
+  const controlId = id ?? generatedId
+  const descriptionId = description ? controlId + '-description' : undefined
+  const invalid = props['aria-invalid'] && props['aria-invalid'] !== 'false'
+
+  return (
+    <div
+      data-slot="checkbox-field"
+      className="flex w-full max-w-[320px] items-start gap-2"
+    >
+      <Checkbox
+        {...props}
+        id={controlId}
+        disabled={disabled}
+        aria-describedby={
+          [describedBy, descriptionId].filter(Boolean).join(' ') || undefined
+        }
+      />
+      {(label || description) && (
+        <div
+          className={cn(
+            'flex min-w-0 flex-1 flex-col gap-1.5',
+            disabled && 'opacity-50'
+          )}
+        >
+          {label && (
+            <Label htmlFor={controlId} className="text-text-primary">
+              {label}
+            </Label>
+          )}
+          {description && (
+            <FieldDescription
+              id={descriptionId}
+              className={
+                invalid ? 'text-text-destructive' : 'text-text-secondary'
+              }
+            >
+              {description}
+            </FieldDescription>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export { Checkbox, CheckboxField }

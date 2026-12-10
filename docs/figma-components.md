@@ -27,9 +27,9 @@ Run `npm run storybook` to open the examples below. Each row lists the main publ
 | Popover | `Popover` | [Popover](http://127.0.0.1:6006/?path=/story/ui-popover--default) |
 | Hover Card | `HoverCard` | [HoverCard](http://127.0.0.1:6006/?path=/story/ui-hovercard--default) |
 | Toast | `Toaster`, `toast` | [Sonner](http://127.0.0.1:6006/?path=/story/ui-sonner--default) |
-| Checkbox | `Checkbox`, `Field` | [Checkbox](http://127.0.0.1:6006/?path=/story/ui-checkbox--default) |
-| Radio Group | `RadioGroup`, `RadioGroupItem` | [RadioGroup](http://127.0.0.1:6006/?path=/story/ui-radiogroup--default) |
-| Switch | `Switch`, `Field` | [Switch](http://127.0.0.1:6006/?path=/story/ui-switch--default) |
+| Checkbox | `Checkbox`, `CheckboxField` | [Checkbox](http://127.0.0.1:6006/?path=/story/ui-checkbox--default) |
+| Radio Group | `RadioGroup`, `RadioGroupItem`, `RadioGroupItemField` | [RadioGroup](http://127.0.0.1:6006/?path=/story/ui-radiogroup--default) |
+| Switch | `Switch`, `SwitchField` | [Switch](http://127.0.0.1:6006/?path=/story/ui-switch--default) |
 | Tabs | `Tabs` | [Tabs](http://127.0.0.1:6006/?path=/story/ui-tabs--default) |
 | Accordion | `Accordion` | [Accordion](http://127.0.0.1:6006/?path=/story/ui-accordion--default) |
 | Alert | `Alert` | [Alert](http://127.0.0.1:6006/?path=/story/ui-alert--default) |
