@@ -2,19 +2,38 @@
 
 A reusable React component library intended to be installed via `npm install` and consumed in other projects.
 
-The kit ships both ES Module and UMD builds, type definitions, and a compiled stylesheet. Components are built on top of Radix UI and related libraries.
+The kit ships an ES module build, type definitions, and a compiled stylesheet. Components are built on top of Radix UI and related libraries.
 
 ## Installation
 
+Since this library is not published to npm, you can install it directly from the Git repository.
+
+### 1. Install the package
+
 ```bash
-npm install redpumpkin-ui-kit
+# Using npm
+npm install git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+
+# Using yarn
+yarn add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+
+# Using pnpm
+pnpm add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
 ```
 
-This library declares `react` and `react-dom` as peer dependencies. Ensure they are installed in your project. Components that rely on Radix UI also expect the corresponding `@radix-ui/react-*` package to be present; install peers as needed based on the components you use.
+> **Note**: Replace the URL with your specific branch URL if needed (e.g., `git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git#branch-name`).
+
+### 2. Install Peer Dependencies
+
+This library has minimal peer dependencies: `react` and `react-dom`.
+
+Ensure they are installed in your project (versions ^18.0.0 or ^19.0.0).
+
+> **Note**: All other internal dependencies (like Radix UI primitives) are automatically installed when you add the package.
 
 ## Aturan penggunaan untuk aplikasi
 
-Paket ini masih privat. Untuk menguji versi lokal, jalankan `npm pack` di repositori kit lalu `npm install /path/redpumpkin-ui-kit-0.0.0.tgz` di aplikasi. Gunakan nama paket dari registry setelah tersedia di registry tim. Instalasi tidak mengedit konfigurasi aplikasi.
+Paket ini masih privat. Untuk menguji versi lokal, jalankan `npm pack` di repositori kit lalu `npm install /path/redpumpkin-ui-kit-0.0.6.tgz` di aplikasi. Gunakan nama paket dari registry setelah tersedia di registry tim. Instalasi tidak mengedit konfigurasi aplikasi.
 
 Jalankan sekali di root aplikasi setelah memasang kit. Jika tooling sudah kompatibel, lewati instalasi dev dependencies. Gunakan ESLint flat config dengan parser TypeScript yang kompatibel dengan versi Node proyek.
 
@@ -89,6 +108,46 @@ UI kit icons use Remix Icon. Import React components from `@remixicon/react` or 
 
 ## Usage
 
+### MCP Server
+
+#### Trae
+1. Open Trae settings
+2. Navigate settings' sidebar to MCP settings
+3. Click add MCP and choose `add manually`
+4. Click Raw config JSON and paste the following configuration
+
+  ```json
+  {
+    "mcpServers": {
+      "storybook-mcp": {
+        "url": "http://localhost:6006/mcp"
+      }
+    }
+  }
+  ```
+
+#### Google Antigravity
+
+![image](./assets/1.png)
+1. Open the `...` at the right of the agent conversation
+2. Click `MCP Servers`
+3. Click `Manage MCP Servers`
+4. Click `View Raw Config`
+5. Paste the following configuration
+  ```json
+  {
+    "mcpServers": {
+      "storybook-mcp": {
+        "serverUrl": "http://localhost:6006/mcp/",
+        "headers": {},
+        "disabled": false
+      }
+    }
+  }
+  ```
+
+### Utilizing Components
+
 Import components directly from the package:
 
 ```tsx
@@ -109,7 +168,6 @@ All components are exported from the package root. Examples include `Accordion`,
 ## Module Formats
 
 - ESM: `redpumpkin-ui-kit.es.js` for modern bundlers (`import { Button } from 'redpumpkin-ui-kit'`).
-- UMD: `redpumpkin-ui-kit.umd.js` with global `RedpumpkinUIKit` for non-ESM contexts.
 - Types: `redpumpkin-ui-kit.d.ts` for TypeScript.
 
 ## Notes

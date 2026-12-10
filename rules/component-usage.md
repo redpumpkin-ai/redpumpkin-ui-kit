@@ -6,6 +6,8 @@ Mulai dengan komponen yang tersedia. Jika satu komponen belum cukup, susun beber
 
 Impor dari `redpumpkin-ui-kit` dan muat `redpumpkin-ui-kit/style.css` sekali di entry aplikasi. Periksa tipe versi terpasang sebelum menentukan props. Hindari menyalin source, deep import, dan membuat ulang kontrol dengan HTML atau library lain.
 
+Untuk varian Figma dari Alert, Badge, Pagination, Progress, dan Sidebar, impor `DesignSystem` dari `redpumpkin-ui-kit` dan gunakan misalnya `DesignSystem.Badge` atau `DesignSystem.SidebarProvider`. Gunakan keluarga Sidebar dari namespace yang sama agar provider dan kontrol berbagi context. Ekspor langsung untuk nama-nama tersebut mengikuti API aplikasi versi 0.0.6.
+
 **Gunakan** props bawaan untuk tampilan dan perilaku. Class layout seperti `w-full`, `flex-1`, `self-end`, atau margin luar boleh digunakan. Taruh jarak antarbagian di parent.
 
 ```tsx

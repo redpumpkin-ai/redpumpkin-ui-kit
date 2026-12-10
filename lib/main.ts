@@ -62,3 +62,43 @@ export * from './components/ui/date-picker'
 export * from './components/ui/combobox'
 export * from './components/ui/code-editor'
 export * from './components/ui/agent'
+
+export * from './components/custom/alert'
+export * from './components/custom/badge'
+export * from './components/custom/block-title'
+export * from './components/custom/breadcrumb'
+export * from './components/custom/drawer'
+export * from './components/custom/empty-state'
+export * from './components/custom/modal'
+export * from './components/custom/pagination'
+export * from './components/custom/pick-color'
+export * from './components/custom/progress'
+export * from './components/custom/role-badge'
+export * from './components/custom/sidebar'
+export * from './components/custom/token-usage'
+
+// export cn from './lib/utils'
+export * from './utils'
+export * from './utils/color'
+export * from './utils/toast'
+
+// Retain the root names used by applications on 0.0.6.
+export { Alert } from './components/custom/alert'
+export { Badge, type BadgeProps } from './components/custom/badge'
+export { Pagination } from './components/custom/pagination'
+export { Progress } from './components/custom/progress'
+export {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuSeparator,
+  SidebarMenuSkeleton,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from './components/custom/sidebar'
+export * as DesignSystem from './design-system'

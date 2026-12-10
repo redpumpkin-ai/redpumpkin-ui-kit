@@ -8,7 +8,7 @@ import {
   RiAlertFill,
 } from '@remixicon/react'
 import { useTheme } from 'next-themes'
-import { Toaster as Sonner, type ToasterProps } from 'sonner'
+import { Toaster as Sonner, type ToasterProps, toast } from 'sonner'
 
 const Toaster = ({ className, ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme()
@@ -41,5 +41,4 @@ const Toaster = ({ className, ...props }: ToasterProps) => {
   )
 }
 
-export { Toaster }
-export { toast } from 'sonner'
+export { Toaster, toast }

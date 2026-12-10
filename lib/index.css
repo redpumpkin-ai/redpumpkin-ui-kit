@@ -717,3 +717,16 @@
 .rp-toaster [data-sonner-toast][data-styled='true'] [data-button] {
   @apply h-8 rounded-[8px] px-3;
 }
+
+@theme {
+  --text-title: 2rem;
+}
+
+.textarea-autoheight {
+  field-sizing: content;
+}
+
+.modal .modal-card,
+.drawer .drawer-content {
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 0 #0000, 0 0 #0000, 0 14px 62px 0 #00000040;
+}

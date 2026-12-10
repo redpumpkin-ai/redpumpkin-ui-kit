@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { Input } from './input'
+import { Input, InputInfo } from './input'
 
 const meta: Meta<typeof Input> = {
   title: 'UI/Input',
   component: Input,
+  subcomponents: { InputInfo },
   tags: ['autodocs'],
   args: { placeholder: 'Type here', type: 'text' },
   parameters: {
