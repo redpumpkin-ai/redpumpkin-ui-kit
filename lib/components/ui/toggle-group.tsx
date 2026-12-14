@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { toggleVariants } from '@/lib/components/ui/toggle'
 
 const ToggleGroupContext = React.createContext<
-  VariantProps<typeof toggleVariants> & {
+  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'> & {
     spacing?: number
   }
 >({
@@ -24,7 +24,7 @@ function ToggleGroup({
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
-  VariantProps<typeof toggleVariants> & {
+  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'> & {
     spacing?: number
   }) {
   return (
@@ -55,7 +55,7 @@ function ToggleGroupItem({
   size,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  VariantProps<typeof toggleVariants>) {
+  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'>) {
   const context = React.useContext(ToggleGroupContext)
 
   return (

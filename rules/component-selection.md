@@ -11,6 +11,7 @@
 | Panel dari bawah pada layar kecil | Drawer |
 | Memilih satu nilai dari daftar sederhana | Select |
 | Memilih sambil mencari | Combobox |
+| Memilih beberapa nilai dari daftar yang bisa dicari | Combobox dengan `multiple`; gunakan ComboboxField untuk label dan pesan validasi |
 | Memilih tanggal atau rentang | DatePicker untuk satu tanggal, Calendar mode range untuk rentang |
 | Daftar perintah yang dapat dicari | Command |
 | Menu aksi | DropdownMenu |

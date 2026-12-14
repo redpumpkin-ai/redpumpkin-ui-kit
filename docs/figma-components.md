@@ -17,7 +17,7 @@ Run `npm run storybook` to open the examples below. Each row lists the main publ
 | Select | `Select`, `SelectTrigger`, `SelectContent`, `Field` | [Select](http://127.0.0.1:6006/?path=/story/ui-select--default) |
 | Dropdown Menu | `DropdownMenu` | [DropdownMenu](http://127.0.0.1:6006/?path=/story/ui-dropdownmenu--default) |
 | Context Menu | `ContextMenu` | [ContextMenu](http://127.0.0.1:6006/?path=/story/ui-contextmenu--default) |
-| Command | `Command`, `Combobox` | [Command](http://127.0.0.1:6006/?path=/story/ui-command--default), [Combobox](http://127.0.0.1:6006/?path=/story/ui-combobox--default) |
+| Command | `Command`, `Combobox`, `ComboboxField` | [Command](http://127.0.0.1:6006/?path=/story/ui-command--default), [Combobox](http://127.0.0.1:6006/?path=/story/ui-combobox--default), [Multiple](http://127.0.0.1:6006/?path=/story/ui-combobox--multiple), [Field](http://127.0.0.1:6006/?path=/story/ui-combobox--field) |
 | Calendar | `Calendar`, `CalendarDayButton`, `DatePicker` | [Calendar](http://127.0.0.1:6006/?path=/story/ui-calendar--default), [DatePicker](http://127.0.0.1:6006/?path=/story/ui-datepicker--default) |
 | Empty | `Empty` | [Empty](http://127.0.0.1:6006/?path=/story/ui-empty--default) |
 | Kbd | `Kbd`, `KbdGroup` | [Kbd](http://127.0.0.1:6006/?path=/story/ui-kbd--default) |

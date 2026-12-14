@@ -5,9 +5,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 rounded-[8px] text-body-14 text-text-secondary hover:bg-muted hover:text-text-primary disabled:pointer-events-none disabled:text-text-disabled data-[state=on]:bg-accent enabled:data-[state=on]:text-text-primary [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap",
+  "inline-flex items-center justify-center gap-1.5 text-body-14 text-text-secondary hover:bg-muted hover:text-text-primary disabled:pointer-events-none disabled:text-text-disabled data-[state=on]:bg-accent enabled:data-[state=on]:text-text-primary [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 data-[state=off]:focus-visible:bg-background focus-visible:ring-field-focus focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-auto outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap",
   {
     variants: {
+      rounded: { default: 'rounded-[8px]', full: 'rounded-full' },
       variant: {
         default: 'bg-transparent',
         outline: 'border border-border bg-transparent',
@@ -19,6 +20,7 @@ const toggleVariants = cva(
       },
     },
     defaultVariants: {
+      rounded: 'default',
       variant: 'default',
       size: 'default',
     },
@@ -28,6 +30,7 @@ const toggleVariants = cva(
 function Toggle({
   className,
   variant,
+  rounded,
   size,
   ...props
 }: React.ComponentProps<typeof TogglePrimitive.Root> &
@@ -35,7 +38,7 @@ function Toggle({
   return (
     <TogglePrimitive.Root
       data-slot="toggle"
-      className={cn(toggleVariants({ variant, size, className }))}
+      className={cn(toggleVariants({ variant, rounded, size, className }))}
       {...props}
     />
   )
