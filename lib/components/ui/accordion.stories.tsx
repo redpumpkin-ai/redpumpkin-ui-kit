@@ -100,3 +100,30 @@ export const WithoutBadge: Story = {
     </div>
   ),
 }
+
+export const Card: Story = {
+  args: { type: 'multiple', variant: 'card', defaultValue: ['intro'] },
+  render: (args) => (
+    <Accordion {...args} className="max-w-[640px]">
+      <AccordionItem value="intro">
+        <AccordionTrigger>Apa itu design system?</AccordionTrigger>
+        <AccordionContent>
+          Kumpulan komponen, token, dan panduan untuk menjaga konsistensi
+          antarmuka.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="tokens">
+        <AccordionTrigger>Kapan saya memakai token warna?</AccordionTrigger>
+        <AccordionContent>
+          Gunakan token semantik untuk menyesuaikan warna dengan tema.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="components">
+        <AccordionTrigger>Di mana contoh komponennya?</AccordionTrigger>
+        <AccordionContent>
+          Lihat contoh interaktif di Storybook.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  ),
+}

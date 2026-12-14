@@ -8,6 +8,10 @@ Impor dari `redpumpkin-ui-kit` dan muat `redpumpkin-ui-kit/style.css` sekali di 
 
 Untuk varian Figma dari Alert, Badge, Pagination, Progress, dan Sidebar, impor `DesignSystem` dari `redpumpkin-ui-kit` dan gunakan misalnya `DesignSystem.Badge` atau `DesignSystem.SidebarProvider`. Gunakan keluarga Sidebar dari namespace yang sama agar provider dan kontrol berbagi context. Ekspor langsung untuk nama-nama tersebut mengikuti API aplikasi versi 0.0.6.
 
+Gunakan `WorkspaceLayout` untuk tampilan awal Inbox. Kirim `sidebar` berisi data workspace dan handler navigasi, serta `onInboxSettings` untuk membuka pengaturan. Tanpa `children`, layout menampilkan enam baris skeleton. Setelah data siap, kirim konten melalui `children`. Gunakan `breadcrumb` dan `actions` untuk halaman lain. Menu awal memakai `workspaceNavigation`, pilihan awal `inbox`, dan pencarian hanya muncul jika `searchable` aktif.
+
+Untuk sidebar workspace, gunakan `DesignSystem.WorkspaceSidebar` di dalam `DesignSystem.SidebarProvider`. Untuk berpindah workspace, kirim `workspaces` (setiap item memiliki `id` unik, `name`, dan `initials`), `workspace` aktif, dan `onWorkspaceChange` untuk menyimpan item yang dipilih. Untuk menu My Account, tambahkan `accountMenu={{ onAction, inviteUsers }}`. Tangani aksi akun melalui `onAction` dan isi `inviteUsers` dengan DropdownMenuItem. Pilihan workspace aktif muncul di submenu Workspace. Tanpa `accountMenu`, Sidebar menampilkan pilihan workspace langsung. Gunakan `workspaceMenu` hanya untuk isi menu khusus. Isi `tokenUsage` dengan nilai serta persentase dari aplikasi. Jika memakai `onInbox`, letakkan `DesignSystem.SidebarTrigger` di sebelah kiri breadcrumb saat sidebar terbuka maupun diciutkan. Tombol Inbox otomatis berada di bawah avatar workspace saat sidebar diciutkan ke mode ikon.
+
 **Gunakan** props bawaan untuk tampilan dan perilaku. Class layout seperti `w-full`, `flex-1`, `self-end`, atau margin luar boleh digunakan. Taruh jarak antarbagian di parent.
 
 ```tsx

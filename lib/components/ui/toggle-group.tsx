@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { toggleVariants } from '@/lib/components/ui/toggle'
 
 const ToggleGroupContext = React.createContext<
-  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'> & {
+  VariantProps<typeof toggleVariants> & {
     spacing?: number
   }
 >({
@@ -18,13 +18,14 @@ const ToggleGroupContext = React.createContext<
 function ToggleGroup({
   className,
   variant,
+  rounded,
   size,
-  spacing = variant === 'outline' ? 0 : 1,
+  spacing = variant === 'outline' && rounded !== 'full' ? 0 : 1,
   style,
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
-  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'> & {
+  VariantProps<typeof toggleVariants> & {
     spacing?: number
   }) {
   return (
@@ -41,7 +42,7 @@ function ToggleGroup({
       )}
       {...props}
     >
-      <ToggleGroupContext.Provider value={{ variant, size, spacing }}>
+      <ToggleGroupContext.Provider value={{ variant, rounded, size, spacing }}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive.Root>
@@ -52,10 +53,11 @@ function ToggleGroupItem({
   className,
   children,
   variant,
+  rounded,
   size,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  Pick<VariantProps<typeof toggleVariants>, 'size' | 'variant'>) {
+  VariantProps<typeof toggleVariants>) {
   const context = React.useContext(ToggleGroupContext)
 
   return (
@@ -68,13 +70,15 @@ function ToggleGroupItem({
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,
+          rounded: rounded ?? context.rounded,
         }),
         'relative shrink-0 focus-visible:z-10',
-        context.spacing === 0 && [
-          'rounded-none group-data-[orientation=horizontal]/toggle-group:first:rounded-s-[8px] group-data-[orientation=horizontal]/toggle-group:last:rounded-e-[8px]',
-          'group-data-[orientation=vertical]/toggle-group:first:rounded-t-[8px] group-data-[orientation=vertical]/toggle-group:last:rounded-b-[8px]',
-          'data-[variant=outline]:not-first:group-data-[orientation=horizontal]/toggle-group:-ms-px data-[variant=outline]:not-first:group-data-[orientation=vertical]/toggle-group:-mt-px',
-        ],
+        context.spacing === 0 &&
+          (rounded ?? context.rounded) !== 'full' && [
+            'rounded-none group-data-[orientation=horizontal]/toggle-group:first:rounded-s-[8px] group-data-[orientation=horizontal]/toggle-group:last:rounded-e-[8px]',
+            'group-data-[orientation=vertical]/toggle-group:first:rounded-t-[8px] group-data-[orientation=vertical]/toggle-group:last:rounded-b-[8px]',
+            'data-[variant=outline]:not-first:group-data-[orientation=horizontal]/toggle-group:-ms-px data-[variant=outline]:not-first:group-data-[orientation=vertical]/toggle-group:-mt-px',
+          ],
         className
       )}
       {...props}

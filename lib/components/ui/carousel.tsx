@@ -2,7 +2,7 @@ import * as React from 'react'
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from 'embla-carousel-react'
-import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/lib/components/ui/button'
@@ -26,6 +26,8 @@ type CarouselContextProps = {
   scrollNext: () => void
   canScrollPrev: boolean
   canScrollNext: boolean
+  selected: number
+  count: number
 } & CarouselProps
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
@@ -59,8 +61,12 @@ function Carousel({
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
   const [canScrollNext, setCanScrollNext] = React.useState(false)
 
+  const [selected, setSelected] = React.useState(0)
+  const [count, setCount] = React.useState(0)
   const onSelect = React.useCallback((api: CarouselApi) => {
     if (!api) return
+    setSelected(api.selectedScrollSnap())
+    setCount(api.scrollSnapList().length)
     setCanScrollPrev(api.canScrollPrev())
     setCanScrollNext(api.canScrollNext())
   }, [])
@@ -75,15 +81,25 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'ArrowLeft') {
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest('input, textarea, select, [contenteditable=true]')
+      )
+        return
+      if (
+        event.key === (orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp')
+      ) {
         event.preventDefault()
         scrollPrev()
-      } else if (event.key === 'ArrowRight') {
+      } else if (
+        event.key ===
+        (orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown')
+      ) {
         event.preventDefault()
         scrollNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [scrollPrev, scrollNext, orientation]
   )
 
   React.useEffect(() => {
@@ -98,7 +114,8 @@ function Carousel({
     api.on('select', onSelect)
 
     return () => {
-      api?.off('select', onSelect)
+      api.off('select', onSelect)
+      api.off('reInit', onSelect)
     }
   }, [api, onSelect])
 
@@ -114,6 +131,8 @@ function Carousel({
         scrollNext,
         canScrollPrev,
         canScrollNext,
+        selected,
+        count,
       }}
     >
       <div
@@ -180,10 +199,11 @@ function CarouselPrevious({
   return (
     <Button
       data-slot="carousel-previous"
+      type="button"
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 rounded-full',
+        'absolute size-9 rounded-full',
         orientation === 'horizontal'
           ? 'top-1/2 -left-12 -translate-y-1/2'
           : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
@@ -193,7 +213,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <RiArrowLeftLine />
+      <RiArrowLeftSLine />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -210,10 +230,11 @@ function CarouselNext({
   return (
     <Button
       data-slot="carousel-next"
+      type="button"
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 rounded-full',
+        'absolute size-9 rounded-full',
         orientation === 'horizontal'
           ? 'top-1/2 -right-12 -translate-y-1/2'
           : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
@@ -223,7 +244,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <RiArrowRightLine />
+      <RiArrowRightSLine />
       <span className="sr-only">Next slide</span>
     </Button>
   )
@@ -236,4 +257,31 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+}
+
+export function CarouselDots({
+  className,
+  ...props
+}: React.ComponentProps<'div'>) {
+  const { api, selected, count } = useCarousel()
+  return (
+    <div
+      data-slot="carousel-dots"
+      role="group"
+      aria-label="Pilih slide"
+      className={cn('mt-4 flex justify-center gap-1.5', className)}
+      {...props}
+    >
+      {Array.from({ length: count }, (_, index) => (
+        <button
+          type="button"
+          key={index}
+          aria-label={`Slide ${index + 1}`}
+          aria-current={selected === index ? 'true' : undefined}
+          className="bg-carousel-dot hover:bg-carousel-dot-hover aria-current:bg-carousel-dot-active focus-visible:outline-field-focus relative h-2 w-2 rounded-full after:absolute after:-inset-x-0.5 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 aria-current:w-6 motion-safe:transition-[width,background-color]"
+          onClick={() => api?.scrollTo(index)}
+        />
+      ))}
+    </div>
+  )
 }

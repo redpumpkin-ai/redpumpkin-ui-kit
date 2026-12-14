@@ -1,3 +1,4 @@
+import { AspectRatio } from './aspect-ratio'
 import type { Meta, StoryObj } from '@storybook/react'
 import * as React from 'react'
 
@@ -7,6 +8,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselDots,
   CarouselPrevious,
   type CarouselApi,
 } from './carousel'
@@ -19,6 +21,7 @@ const meta = {
     CarouselItem,
     CarouselPrevious,
     CarouselNext,
+    CarouselDots,
   },
   tags: ['autodocs'],
   args: {
@@ -34,26 +37,43 @@ export default meta
 
 type Story = StoryObj<typeof Carousel>
 
-export const Default: Story = {
-  render: (args) => (
-    <Carousel {...args}>
-      <CarouselContent>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index}>
-            <div className="p-1">
-              <Card>
-                <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-heading-40">{index + 1}</span>
-                </CardContent>
-              </Card>
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
+function Gallery({
+  multi = false,
+  ...args
+}: React.ComponentProps<typeof Carousel> & { multi?: boolean }) {
+  return (
+    <Carousel
+      {...args}
+      opts={{ align: 'start', ...args.opts }}
+      className="mx-auto w-[calc(100%-6rem)] max-w-[640px]"
+      aria-label="Galeri"
+    >
+      <div className="relative">
+        <CarouselContent>
+          {Array.from({ length: multi ? 7 : 5 }, (_, i) => (
+            <CarouselItem
+              key={i}
+              className={multi ? 'max-w-full basis-[200px]' : undefined}
+              aria-label={`Slide ${i + 1}`}
+            >
+              <AspectRatio ratio={multi ? 1 : 16 / 9} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </div>
+      <CarouselDots />
     </Carousel>
-  ),
+  )
+}
+export const Default: Story = {
+  parameters: { layout: 'padded' },
+  render: (args) => <Gallery {...args} />,
+}
+export const Multi: Story = {
+  parameters: { layout: 'padded' },
+  render: (args) => <Gallery {...args} multi />,
 }
 
 export const Sizes: Story = {
@@ -130,7 +150,7 @@ export const Orientation: Story = {
 }
 
 export const WithAPI: Story = {
-  render: (args) => {
+  render: function CarouselWithAPI(args) {
     const [api, setApi] = React.useState<CarouselApi>()
     const [current, setCurrent] = React.useState(0)
     const [count, setCount] = React.useState(0)
@@ -143,9 +163,11 @@ export const WithAPI: Story = {
       setCount(api.scrollSnapList().length)
       setCurrent(api.selectedScrollSnap() + 1)
 
-      api.on('select', () => {
-        setCurrent(api.selectedScrollSnap() + 1)
-      })
+      const updateCurrent = () => setCurrent(api.selectedScrollSnap() + 1)
+      api.on('select', updateCurrent)
+      return () => {
+        api.off('select', updateCurrent)
+      }
     }, [api])
 
     return (
@@ -165,7 +187,7 @@ export const WithAPI: Story = {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="text-muted-foreground py-2 text-center text-body-14">
+        <div className="text-muted-foreground text-body-14 py-2 text-center">
           Slide {current} of {count}
         </div>
       </div>

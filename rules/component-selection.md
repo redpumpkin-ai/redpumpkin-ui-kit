@@ -10,14 +10,20 @@
 | Form panjang, detail yang mempertahankan konteks halaman | Sheet |
 | Panel dari bawah pada layar kecil | Drawer |
 | Memilih satu nilai dari daftar sederhana | Select |
+| Memilih satu nilai dengan picker bawaan browser atau ponsel | NativeSelect atau NativeSelectField untuk label dan pesan validasi |
 | Memilih sambil mencari | Combobox |
 | Memilih beberapa nilai dari daftar yang bisa dicari | Combobox dengan `multiple`; gunakan ComboboxField untuk label dan pesan validasi |
 | Memilih tanggal atau rentang | DatePicker untuk satu tanggal, Calendar mode range untuk rentang |
 | Daftar perintah yang dapat dicari | Command |
+| Beberapa menu perintah aplikasi seperti File dan Edit | Menubar |
+| Membuka satu bagian opsional | Collapsible dengan variant inline atau card |
+| Membuka beberapa bagian terkait | Accordion dengan type single atau multiple |
+| Menjaga rasio gambar atau video | AspectRatio atau AspectRatioFigure untuk media dengan keterangan |
+| Menelusuri galeri | Carousel dengan kontrol manual dan CarouselDots |
 | Menu aksi | DropdownMenu |
 | Klik kanan | ContextMenu dengan alternatif via keyboard atau tombol |
 | Berpindah tampilan dalam satu halaman | Tabs |
-| Navigasi utama aplikasi | Sidebar dengan variant inset |
+| Navigasi utama aplikasi | `WorkspaceLayout` dengan sidebar inset dan Inbox sebagai halaman awal |
 | Menunjukkan lokasi halaman | Breadcrumb |
 | Status data | Badge, gunakan shape pill atau rounded |
 | Pengaturan yang langsung berlaku | Switch |

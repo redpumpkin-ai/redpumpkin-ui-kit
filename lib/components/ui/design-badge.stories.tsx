@@ -65,7 +65,7 @@ function Matrix({ custom = false }: { custom?: boolean }) {
     <div className="overflow-x-auto">
       <table
         aria-label={custom ? 'Custom RedPumpkin colors' : 'Standard variants'}
-        className="border-separate border-spacing-x-4 border-spacing-y-3 text-left text-body-12"
+        className="text-body-12 border-separate border-spacing-x-4 border-spacing-y-3 text-left"
       >
         <thead>
           <tr>
@@ -125,4 +125,8 @@ export const Content: Story = {
       </Badge>
     </div>
   ),
+}
+
+export const Indexed: Story = {
+  args: { index: 1, variant: 'outline', children: 'CRM internal' },
 }

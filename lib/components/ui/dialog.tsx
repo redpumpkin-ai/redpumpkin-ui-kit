@@ -76,7 +76,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 grid size-8 place-items-center rounded-[8px] opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <RiCloseLine />
             <span className="sr-only">Close</span>
@@ -87,13 +87,36 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
+function DialogHeader({
+  className,
+  icon,
+  children,
+  ...props
+}: React.ComponentProps<'div'> & { icon?: React.ReactNode }) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn('flex flex-col gap-2 text-left', className)}
+      className={cn(
+        'flex text-left',
+        icon ? 'items-start gap-3' : 'flex-col gap-2',
+        className
+      )}
       {...props}
-    />
+    >
+      {icon ? (
+        <>
+          <span
+            aria-hidden
+            className="bg-background grid size-8 shrink-0 place-items-center rounded-[12px] border shadow-[0_2px_8px_rgb(0_0_0/0.04)] [&>svg]:size-4"
+          >
+            {icon}
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-2">{children}</div>
+        </>
+      ) : (
+        children
+      )}
+    </div>
   )
 }
 
@@ -153,4 +176,30 @@ export {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
+}
+
+export function DialogSummary({
+  items,
+  className,
+  ...props
+}: React.ComponentProps<'dl'> & {
+  items: readonly { label: string; value: React.ReactNode }[]
+}) {
+  return (
+    <dl
+      data-slot="dialog-summary"
+      className={cn(
+        'bg-dialog-summary-background text-label-13 grid min-h-20 content-start gap-2 rounded-[8px] p-3',
+        className
+      )}
+      {...props}
+    >
+      {items.map(({ label, value }) => (
+        <div key={label} className="flex justify-between gap-3 wrap-anywhere">
+          <dt className="text-text-secondary">{label}</dt>
+          <dd className="text-text-primary text-end">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
 }

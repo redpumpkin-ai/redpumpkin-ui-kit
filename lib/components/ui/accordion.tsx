@@ -7,16 +7,23 @@ import { Tag } from '@/lib/components/ui/badge'
 
 function Accordion({
   className,
+  variant = 'default',
   size = 'default',
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root> & {
+  variant?: 'default' | 'card'
   size?: 'sm' | 'default' | 'lg'
 }) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
       data-size={size}
-      className={cn('group/accordion', className)}
+      data-variant={variant}
+      className={cn(
+        'group/accordion',
+        variant === 'card' && 'grid gap-2',
+        className
+      )}
       {...props}
     />
   )
@@ -29,7 +36,10 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('border-border border-b last:border-b-0', className)}
+      className={cn(
+        'border-border group-data-[variant=card]/accordion:bg-background border-b group-data-[variant=card]/accordion:rounded-[8px] group-data-[variant=card]/accordion:border group-data-[variant=card]/accordion:shadow-[0_2px_4px_rgb(0_0_0/0.04)] last:border-b-0 group-data-[variant=card]/accordion:last:border-b',
+        className
+      )}
       {...props}
     />
   )
@@ -56,7 +66,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'focus-visible:ring-ring/50 text-body-16 group-data-[size=sm]/accordion:text-body-14 group-data-[size=lg]/accordion:text-body-18 flex flex-1 items-center justify-between gap-4 px-4 py-4 text-left transition-all outline-none group-data-[size=lg]/accordion:py-5 group-data-[size=sm]/accordion:py-3 focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180',
+          'enabled:hover:bg-accent focus-visible:ring-offset-background focus-visible:ring-field-focus text-body-16 group-data-[size=sm]/accordion:text-body-14 group-data-[size=lg]/accordion:text-body-18 flex min-h-14 flex-1 items-center justify-between gap-4 rounded-[8px] px-4 py-4 text-left transition-all outline-none group-data-[size=lg]/accordion:min-h-[68px] group-data-[size=lg]/accordion:py-5 group-data-[size=sm]/accordion:min-h-11 group-data-[size=sm]/accordion:py-3 focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180',
           className
         )}
         {...props}

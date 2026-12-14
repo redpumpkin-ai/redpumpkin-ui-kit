@@ -86,7 +86,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={resolvedSize}
       className={cn(
-        "bg-card text-foreground border-input data-[placeholder]:text-muted-foreground flex w-fit items-center justify-between gap-2 border px-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 hover:enabled:border-neutral-200 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-700 aria-invalid:focus-visible:outline-red-700 data-[state=open]:outline-2 data-[state=open]:-outline-offset-2 data-[state=open]:outline-blue-500 dark:focus-visible:outline-blue-600 dark:hover:enabled:border-neutral-700 dark:aria-invalid:border-red-300 dark:aria-invalid:focus-visible:outline-red-300 dark:data-[state=open]:outline-blue-600 [&_[data-slot=select-value]]:truncate [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "bg-field-background text-text-primary border-input data-[placeholder]:text-text-secondary flex w-fit items-center justify-between gap-2 border px-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-focus hover:enabled:border-field-hover disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-field-error! data-[state=open]:outline-2 data-[state=open]:outline-offset-2 data-[state=open]:outline-field-focus [&_[data-slot=select-value]]:truncate [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         triggerSize[resolvedSize],
         radii[rounded ?? rootRadius],
         className

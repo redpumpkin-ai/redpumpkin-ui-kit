@@ -1,3 +1,5 @@
+import { RiInformationLine } from '@remixicon/react'
+import { DialogSummary } from './dialog'
 import { Input } from './input'
 import type { Meta, StoryObj } from '@storybook/react'
 import * as React from 'react'
@@ -212,5 +214,33 @@ export const Sizes: Story = {
         </Dialog>
       ))}
     </div>
+  ),
+}
+
+export const Summary: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Lihat proyek</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader icon={<RiInformationLine />}>
+          <DialogTitle>Detail proyek</DialogTitle>
+          <DialogDescription>Informasi proyek yang dipilih.</DialogDescription>
+        </DialogHeader>
+        <DialogSummary
+          items={[
+            { label: 'Proyek', value: 'Atlas Web' },
+            { label: 'Dibuat', value: '12 Nov 2026' },
+            { label: 'Pemilik', value: 'Rina Putri' },
+          ]}
+        />
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Tutup</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   ),
 }

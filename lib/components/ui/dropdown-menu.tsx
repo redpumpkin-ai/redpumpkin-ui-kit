@@ -1,5 +1,14 @@
 import * as React from 'react'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
+import {
+  RiUserLine,
+  RiBankCardLine,
+  RiSettings3Line,
+  RiKeyboardLine,
+  RiTeamLine,
+  RiAddLine,
+  RiLogoutBoxRLine,
+} from '@remixicon/react'
 import check from 'remixicon/icons/System/check-line.svg'
 import radio from 'remixicon/icons/Design/circle-fill.svg'
 import submenu from 'remixicon/icons/Arrows/arrow-right-s-line.svg'
@@ -252,7 +261,80 @@ function DropdownMenuSubContent({
   )
 }
 
+const accountActions = [
+  ['Profile', RiUserLine, '⇧⌘P'],
+  ['Billing', RiBankCardLine, '⌘B'],
+  ['Settings', RiSettings3Line, '⌘S'],
+  ['Keyboard shortcuts', RiKeyboardLine, '⌘K'],
+] as const
+
+export type DropdownMenuAccountAction =
+  | (typeof accountActions)[number][0]
+  | 'Log out'
+
+function DropdownMenuAccountItems({
+  onAction,
+  workspace,
+  inviteUsers,
+}: {
+  onAction: (action: DropdownMenuAccountAction) => void
+  workspace: React.ReactNode
+  inviteUsers: React.ReactNode
+}) {
+  return (
+    <>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        {accountActions.map(([label, Icon, shortcut]) => (
+          <DropdownMenuItem key={label} onSelect={() => onAction(label)}>
+            <Icon
+              aria-hidden
+              className={
+                label === 'Profile' ? undefined : 'text-text-secondary'
+              }
+            />
+            {label}
+            <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <RiTeamLine aria-hidden className="text-text-secondary" />
+            Workspace
+          </DropdownMenuSubTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuSubContent>{workspace}</DropdownMenuSubContent>
+          </DropdownMenuPortal>
+        </DropdownMenuSub>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <RiAddLine aria-hidden className="text-text-secondary" />
+            Invite users
+          </DropdownMenuSubTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuSubContent>{inviteUsers}</DropdownMenuSubContent>
+          </DropdownMenuPortal>
+        </DropdownMenuSub>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
+        variant="destructive"
+        onSelect={() => onAction('Log out')}
+      >
+        <RiLogoutBoxRLine aria-hidden />
+        Log out
+        <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+      </DropdownMenuItem>
+    </>
+  )
+}
+
 export {
+  DropdownMenuAccountItems,
   DropdownMenu,
   DropdownMenuPortal,
   DropdownMenuTrigger,
