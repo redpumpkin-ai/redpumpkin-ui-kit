@@ -27,8 +27,7 @@ const badgeVariants = cva(
       shape: { pill: 'rounded-full', rounded: 'rounded-[6px]' },
       size: {
         sm: 'h-5 px-1.5 text-label-12',
-        default:
-          'h-6 px-2 text-label-14',
+        default: 'h-6 px-2 text-label-14',
         lg: 'h-8 px-3 text-label-16',
       },
       variant: {
@@ -48,6 +47,7 @@ type BadgeProps = Omit<React.ComponentPropsWithoutRef<'span'>, 'color'> &
   VariantProps<typeof badgeVariants> & {
     color?: keyof typeof colors
     asChild?: boolean
+    index?: number | string
     showDot?: boolean
     icon?: React.ReactNode
     showIcon?: boolean
@@ -60,6 +60,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     size,
     color,
     asChild,
+    index,
     showDot,
     icon,
     showIcon = Boolean(icon),
@@ -81,6 +82,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
         className
       )}
     >
+      {index != null && <span className="opacity-60">{index}</span>}
       {showDot && (
         <span
           aria-hidden="true"

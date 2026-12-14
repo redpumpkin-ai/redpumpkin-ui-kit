@@ -74,3 +74,5 @@ export const Multiple: Story = {
     </ToggleGroup>
   ),
 }
+
+export const Full: Story = { ...Icons, args: { rounded: 'full' } }

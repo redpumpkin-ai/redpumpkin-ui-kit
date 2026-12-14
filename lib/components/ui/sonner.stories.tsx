@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { ThemeProvider } from 'next-themes'
 import { RiNotificationFill } from '@remixicon/react'
 import { toast, Toaster } from './sonner'
 import { Button } from './button'
@@ -22,7 +21,7 @@ type Story = StoryObj<typeof Toaster>
 
 export const Default: Story = {
   render: (args) => (
-    <ThemeProvider attribute="class">
+    <>
       <div className="flex flex-wrap items-center gap-2">
         <Button
           onClick={() =>
@@ -60,6 +59,24 @@ export const Default: Story = {
         </Button>
       </div>
       <Toaster {...args} />
-    </ThemeProvider>
+    </>
+  ),
+}
+
+export const Compact: Story = {
+  args: { layout: 'compact' },
+  render: (args) => (
+    <>
+      <Button
+        onClick={() =>
+          toast.success('Tiket berhasil dibuat', {
+            action: { label: 'Lihat', onClick: () => toast.dismiss() },
+          })
+        }
+      >
+        Tampilkan notifikasi
+      </Button>
+      <Toaster {...args} />
+    </>
   ),
 }

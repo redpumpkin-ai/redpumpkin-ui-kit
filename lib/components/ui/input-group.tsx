@@ -31,10 +31,10 @@ function InputGroup({
         'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3',
 
         // Focus state.
-        'focus-within:border-field-focus focus-within:ring-field-focus focus-within:ring-1 focus-within:ring-inset',
+        'focus-within:ring-field-focus focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-background',
 
         // Error state.
-        'has-[[aria-invalid=true]]:border-field-error has-[[aria-invalid=true]]:ring-field-error',
+        'has-[[aria-invalid=true]]:border-field-error',
 
         className
       )}
@@ -145,9 +145,10 @@ function InputGroupInput({
 }: React.ComponentProps<'input'>) {
   return (
     <Input
+      showErrorIcon={false}
       data-slot="input-group-control"
       className={cn(
-        'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent',
+        'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:bg-transparent',
         className
       )}
       {...props}
@@ -163,7 +164,7 @@ function InputGroupTextarea({
     <Textarea
       data-slot="input-group-control"
       className={cn(
-        'min-h-0 flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 dark:bg-transparent',
+        'min-h-0 flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:bg-transparent',
         className
       )}
       {...props}

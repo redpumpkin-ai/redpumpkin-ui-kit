@@ -10,7 +10,11 @@ import {
 import { useTheme } from 'next-themes'
 import { Toaster as Sonner, type ToasterProps, toast } from 'sonner'
 
-const Toaster = ({ className, ...props }: ToasterProps) => {
+const Toaster = ({
+  className,
+  layout = 'detailed',
+  ...props
+}: ToasterProps & { layout?: 'detailed' | 'compact' }) => {
   const { theme = 'system' } = useTheme()
 
   return (
@@ -18,7 +22,11 @@ const Toaster = ({ className, ...props }: ToasterProps) => {
       gap={12}
       offset={24}
       theme={theme as ToasterProps['theme']}
-      className={cn('rp-toaster toaster group', className)}
+      className={cn(
+        'rp-toaster toaster group',
+        layout === 'compact' && 'rp-toaster-compact',
+        className
+      )}
       icons={{
         close: <RiCloseLine className="size-4" />,
         success: <RiCheckboxCircleFill className="size-4" />,
@@ -30,10 +38,10 @@ const Toaster = ({ className, ...props }: ToasterProps) => {
       style={
         {
           '--width': '356px',
-          '--normal-bg': 'var(--popover)',
-          '--normal-text': 'var(--popover-foreground)',
+          '--normal-bg': 'var(--background)',
+          '--normal-text': 'var(--foreground)',
           '--normal-border': 'var(--border)',
-          '--border-radius': '8px',
+          '--border-radius': '16px',
         } as React.CSSProperties
       }
       {...props}

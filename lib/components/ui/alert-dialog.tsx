@@ -1,6 +1,7 @@
 import * as React from 'react'
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog'
 
+import { DialogHeader } from './dialog'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/lib/components/ui/button'
 
@@ -66,17 +67,8 @@ function AlertDialogContent({
   )
 }
 
-function AlertDialogHeader({
-  className,
-  ...props
-}: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="alert-dialog-header"
-      className={cn('flex flex-col gap-2 text-left', className)}
-      {...props}
-    />
-  )
+function AlertDialogHeader(props: React.ComponentProps<typeof DialogHeader>) {
+  return <DialogHeader data-slot="alert-dialog-header" {...props} />
 }
 
 function AlertDialogFooter({

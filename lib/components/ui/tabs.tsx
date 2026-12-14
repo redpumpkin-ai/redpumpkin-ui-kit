@@ -72,7 +72,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1 whitespace-nowrap transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-400 disabled:pointer-events-none disabled:opacity-50 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start dark:focus-visible:outline-neutral-600 [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-[var(--tabs-icon)]',
+        'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1 whitespace-nowrap transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-focus disabled:pointer-events-none disabled:opacity-50 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-[var(--tabs-icon)]',
         triggerSizes[size],
         variant === 'pill'
           ? 'hover:bg-secondary data-[state=active]:bg-accent'

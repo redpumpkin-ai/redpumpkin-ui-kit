@@ -53,20 +53,24 @@ export const Default: Story = {
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
-          <MenubarItem inset>New File</MenubarItem>
-          <MenubarItem inset>Open</MenubarItem>
-          <MenubarItem inset>
-            Save
-            <MenubarShortcut>Ctrl+S</MenubarShortcut>
+          <MenubarItem>
+            New Tab<MenubarShortcut>⌘T</MenubarShortcut>
           </MenubarItem>
+          <MenubarItem>
+            New Window<MenubarShortcut>⌘N</MenubarShortcut>
+          </MenubarItem>
+          <MenubarItem disabled>New Incognito Window</MenubarItem>
           <MenubarSeparator />
           <MenubarSub>
-            <MenubarSubTrigger inset>Share</MenubarSubTrigger>
+            <MenubarSubTrigger>Share</MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarItem>Email</MenubarItem>
               <MenubarItem>Copy Link</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
+          <MenubarItem>
+            Print…<MenubarShortcut>⌘P</MenubarShortcut>
+          </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
@@ -77,6 +81,23 @@ export const Default: Story = {
             <MenubarRadioItem value="letters">Letters</MenubarRadioItem>
             <MenubarRadioItem value="numbers">Numbers</MenubarRadioItem>
           </MenubarRadioGroup>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>
+            Zoom In<MenubarShortcut>⌘+</MenubarShortcut>
+          </MenubarItem>
+          <MenubarItem>
+            Zoom Out<MenubarShortcut>⌘−</MenubarShortcut>
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Help</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Help Center</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

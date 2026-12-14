@@ -19,6 +19,7 @@ export function Citation({
   children,
   href,
   icon,
+  index,
   type = 'source',
   onClick,
   className,
@@ -27,6 +28,7 @@ export function Citation({
   children: ReactNode
   href?: string
   icon?: ReactNode
+  index?: number | string
   type?: 'source' | 'more'
   onClick?: () => void
   className?: string
@@ -40,6 +42,7 @@ export function Citation({
   return (
     <Badge
       asChild
+      index={index}
       variant="outline"
       className={cn(
         'text-body-14 hover:bg-muted h-6 gap-1.5 rounded-full px-2 [&_svg]:size-4',
