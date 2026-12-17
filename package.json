@@ -1,6 +1,13 @@
 {
-  "name": "redpumpkin-ui-kit",
-  "private": true,
+  "name": "@redpumpkin-ai/redpumpkin-ui-kit",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git"
+  },
   "version": "0.0.6",
   "type": "module",
   "files": [
