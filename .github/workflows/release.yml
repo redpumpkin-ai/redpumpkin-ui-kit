@@ -1,0 +1,61 @@
+name: Release
+
+# Push a tag like v0.0.8 to build the tarball and publish the GitHub Release.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the tag matches package.json
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}" >&2
+            exit 1
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - run: npm ci --ignore-scripts
+
+      # prepack runs the build.
+      - name: Build the tarball
+        run: npm pack
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TARBALL="redpumpkin-ui-kit-${VERSION}.tgz"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${TARBALL}"
+          cat > notes.md <<NOTES
+          Prebuilt package for redpumpkin-ui-kit ${VERSION} (commit ${GITHUB_SHA::7}).
+
+          Install it from the attached tarball instead of the git source, so the consumer's \`npm ci\` does not run this package's \`prepare\` build:
+
+          \`\`\`json
+          "redpumpkin-ui-kit": "${URL}"
+          \`\`\`
+
+          npm 12 needs \`allow-remote=root\` in the consumer's \`.npmrc\` for a URL dependency.
+          NOTES
+          gh release create "${GITHUB_REF_NAME}" "${TARBALL}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file notes.md \
+            --generate-notes \
+            --verify-tag

@@ -60,52 +60,33 @@ Ensure they are installed in your project (versions ^18.0.0 or ^19.0.0).
 
 ## Creating a release
 
-A release is a version tag plus a GitHub Release with the prebuilt tarball attached. Releases come from `main`. You need write access to the repository and `gh` logged in with the account that has it.
+Releases are automated. Pushing a version tag runs the [Release workflow](.github/workflows/release.yml), which builds the tarball and creates the GitHub Release with `redpumpkin-ui-kit-X.Y.Z.tgz` attached. Releases come from `main`. You need write access to the repository.
 
-1. Make sure everything for the release is merged to `main`, then update your checkout:
+1. Pick the next version (semver) and bump it with a branch and a pull request, not a direct push:
+
+   ```bash
+   git switch -c chore/release-X-Y-Z
+   npm version X.Y.Z --no-git-tag-version
+   git commit -am "chore(release): bump version to X.Y.Z"
+   ```
+
+2. Open the pull request and get it merged, then update `main`:
 
    ```bash
    git switch main
    git pull
    ```
 
-2. Pick the next version (semver) and set it in `package.json` and `package-lock.json` with a branch and a pull request, not a direct push:
-
-   ```bash
-   git switch -c chore/release-X.Y.Z
-   npm version X.Y.Z --no-git-tag-version
-   git commit -am "chore(release): bump version to X.Y.Z"
-   ```
-
-   Open a pull request, get it merged, then run `git switch main` and `git pull` again.
-
-3. Check the build and build the tarball. `npm pack` runs `prepack`, which runs `npm run build`:
-
-   ```bash
-   npm run build
-   npm pack
-   ```
-
-   This creates `redpumpkin-ui-kit-X.Y.Z.tgz`.
-
-4. Tag the merged commit and push the tag:
+3. Tag the merge commit and push the tag. The tag must be `v` plus the `package.json` version, or the workflow fails:
 
    ```bash
    git tag vX.Y.Z
    git push origin vX.Y.Z
    ```
 
-5. Create the GitHub Release and attach the tarball. Name the release after the tag and describe the changes since the previous release (`git log vPREVIOUS..vX.Y.Z --oneline`):
+4. Watch the run (`gh run watch`), then check that the release page shows the tarball. The notes include the install snippet and the changes since the previous release.
 
-   ```bash
-   gh release create vX.Y.Z redpumpkin-ui-kit-X.Y.Z.tgz --title vX.Y.Z --notes-file release-notes.md
-   ```
-
-   Include the install snippet from [Installation](#1-install-the-package) in the notes, with the new version.
-
-6. Check that the release page shows the tarball, then delete the local `.tgz`.
-
-Do not move or reuse a published tag. If a release is wrong, publish a new patch version.
+Do not create the release by hand on the GitHub page: a hand-made release has no tarball. Do not move or reuse a published tag. If a release is wrong, delete the release and tag, fix the cause, and tag again, or publish a new patch version.
 
 ## Aturan penggunaan untuk aplikasi
 
