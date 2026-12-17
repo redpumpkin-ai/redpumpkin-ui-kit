@@ -6,30 +6,63 @@ The kit ships an ES module build, type definitions, and a compiled stylesheet. C
 
 ## Installation
 
-Since this library is not published to npm, you can install it directly from the Git repository.
+This is a private package. It is published to the GitHub Packages npm registry of the `redpumpkin-ai` org as `@redpumpkin-ai/redpumpkin-ui-kit`, not to npmjs.com.
 
 ### 1. Install the package
 
-```bash
-# Using npm
-npm install git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+Point the `@redpumpkin-ai` scope at GitHub Packages once, in the consuming project's `.npmrc`:
 
-# Using yarn
-yarn add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
-
-# Using pnpm
-pnpm add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+```ini
+@redpumpkin-ai:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-> **Note**: Replace the URL with your specific branch URL if needed (e.g., `git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git#branch-name`).
+`NODE_AUTH_TOKEN` is a GitHub token with `read:packages` on the org (a personal access token locally, `GITHUB_TOKEN` in GitHub Actions). Then:
 
-### 2. Install Peer Dependencies
+```bash
+npm install @redpumpkin-ai/redpumpkin-ui-kit
+```
+
+Import from `@redpumpkin-ai/redpumpkin-ui-kit` and `@redpumpkin-ai/redpumpkin-ui-kit/style.css`. Renovate can then open the bump for each release.
+
+#### Existing projects: release tarball
+
+Projects that already install `redpumpkin-ui-kit` from a release URL keep working. Every release still has `redpumpkin-ui-kit-X.Y.Z.tgz` attached, under the old name, so `npm ci` does not run the `prepare` build:
+
+```json
+"redpumpkin-ui-kit": "https://github.com/redpumpkin-ai/redpumpkin-ui-kit/releases/download/vX.Y.Z/redpumpkin-ui-kit-X.Y.Z.tgz"
+```
+
+Replace `X.Y.Z` with the release version. npm 12 needs `allow-remote=root` in the consumer's `.npmrc` for a URL dependency. Prefer moving to the registry package above.
+
+#### Alternative: install from Git
+
+This builds the kit on install and needs repository access:
+
+```bash
+npm install git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+```
+
+Append `#branch-or-tag` to pin a branch or tag.
+
+### 2. Authentication & CI/CD
+
+The machine installing the package must have access to the org.
+
+- **Local Development**: Use a personal access token with `read:packages` (and SSO authorized for the org) as `NODE_AUTH_TOKEN`. For a Git install, add your SSH key to your GitHub account.
+- **CI/CD (GitHub Actions, etc.)**: Set `NODE_AUTH_TOKEN` to `GITHUB_TOKEN` (the repository must be allowed to read the package) or to a token with `read:packages`.
+
+### 3. Install Peer Dependencies
 
 This library has minimal peer dependencies: `react` and `react-dom`.
 
 Ensure they are installed in your project (versions ^18.0.0 or ^19.0.0).
 
 > **Note**: All other internal dependencies (like Radix UI primitives) are automatically installed when you add the package.
+
+## Creating a release
+
+Releases are automated with release-please. Merge pull requests with Conventional Commit titles (`feat:`, `fix:`, `perf:`, `feat!:`). release-please keeps a **release pull request** open with the next version and the changelog. Merging that pull request creates the `vX.Y.Z` tag and GitHub Release, publishes the package to GitHub Packages, and attaches the legacy tarball. Never create a release or tag by hand. Full steps: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Aturan penggunaan untuk aplikasi
 

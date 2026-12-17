@@ -25,5 +25,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["src", "lib"]
+  "include": ["src", "lib"],
+  "exclude": ["**/*.stories.tsx", "**/*.stories.ts", "**/*.test.tsx", "**/*.test.ts", "vite.config.ts"]
 }

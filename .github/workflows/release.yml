@@ -1,0 +1,69 @@
+# Releases. release-please keeps a release pull request open; merging it tags
+# vX.Y.Z, writes CHANGELOG.md and creates the GitHub release. The same workflow
+# then publishes @redpumpkin-ai/redpumpkin-ui-kit to GitHub Packages (private to
+# the redpumpkin-ai org) and attaches the legacy redpumpkin-ui-kit-X.Y.Z.tgz
+# tarball for projects that still install from the release URL.
+# Why in one workflow: a release made with GITHUB_TOKEN does not trigger others.
+# Process: docs/RELEASING.md.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: [self-hosted, rp-laptop]
+    timeout-minutes: 10
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: [self-hosted, rp-laptop]
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+      VERSION: ${{ needs.release-please.outputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@redpumpkin-ai'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      # Built above; skip prepack so it does not build twice
+      - name: Publish to GitHub Packages
+        run: npm publish --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Legacy: existing projects install redpumpkin-ui-kit from the release URL, so
+      # the tarball keeps the old unscoped name and file name.
+      - name: Attach the legacy tarball
+        run: |
+          npm pkg set name=redpumpkin-ui-kit
+          npm pkg delete publishConfig
+          npm pack --ignore-scripts
+          test -f "redpumpkin-ui-kit-${VERSION}.tgz"
+          gh release upload "$TAG" "redpumpkin-ui-kit-${VERSION}.tgz" --clobber --repo "${{ github.repository }}"
