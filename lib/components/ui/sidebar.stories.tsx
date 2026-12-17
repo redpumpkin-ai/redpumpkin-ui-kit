@@ -94,8 +94,19 @@ export const WorkspaceMenu: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Workspace: Redpumpkin' })
     )
-    const menu = within(await page.findByRole('menu'))
+    const panel = await page.findByRole('menu')
+    const menu = within(panel)
+    const foreground = getComputedStyle(menu.getByText('Profile')).color
+    const icons = panel.querySelectorAll(
+      '[role="menuitem"] > svg, [data-slot="dropdown-menu-sub-trigger"] > span[aria-hidden]'
+    )
+    await expect(icons).toHaveLength(8)
+    for (const icon of icons) {
+      await expect(getComputedStyle(icon).color).toBe(foreground)
+    }
     await expect(menu.getByText('My Account')).toBeVisible()
+    await expect(menu.getAllByRole('menuitem')).toHaveLength(6)
+    await expect(menu.queryByText('Keyboard shortcuts')).toBeNull()
     await expect(menu.getByText('Workspace')).toHaveAttribute(
       'aria-haspopup',
       'menu'
