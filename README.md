@@ -6,30 +6,106 @@ The kit ships an ES module build, type definitions, and a compiled stylesheet. C
 
 ## Installation
 
-Since this library is not published to npm, you can install it directly from the Git repository.
+This is a private package, so it is not on npm. Install it from a GitHub Release.
 
 ### 1. Install the package
 
-```bash
-# Using npm
-npm install git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+Each [release](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/releases) has a prebuilt tarball attached. Install it from that URL, so your `npm ci` does not run this package's `prepare` build:
 
-# Using yarn
-yarn add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
-
-# Using pnpm
-pnpm add git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+```json
+"redpumpkin-ui-kit": "https://github.com/redpumpkin-ai/redpumpkin-ui-kit/releases/download/vX.Y.Z/redpumpkin-ui-kit-X.Y.Z.tgz"
 ```
 
-> **Note**: Replace the URL with your specific branch URL if needed (e.g., `git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git#branch-name`).
+Replace `X.Y.Z` with the release version. npm 12 needs `allow-remote=root` in the consumer's `.npmrc` for a URL dependency.
 
-### 2. Install Peer Dependencies
+#### Alternative: install from Git
+
+This builds the kit on install and needs the repository access described below. Prefer **SSH**, which uses your existing SSH keys:
+
+```bash
+npm install git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+yarn add git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+pnpm add git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+```
+
+Over HTTPS (Git Credential Manager or a Personal Access Token):
+
+```bash
+npm install git+https://github.com/redpumpkin-ai/redpumpkin-ui-kit.git
+```
+
+> **Note**: Append `#branch-or-tag` to the URL to pin a branch or tag, e.g. `...kit.git#v0.0.7`.
+
+### 2. Authentication & CI/CD
+
+The machine installing the package must have access to this repository.
+
+- **Local Development**: Add your SSH key to your GitHub account, or log in via Git Credential Manager if using HTTPS.
+- **CI/CD (GitHub Actions, etc.)**: Provide access credentials.
+  - **Option A (SSH)**: Add a Deploy Key (with read access) to this repo and add the private key to your consumer project's secrets.
+  - **Option B (Token)**: Configure git to use a Personal Access Token (PAT). With `GITHUB_TOKEN` set in your environment, run:
+
+    ```bash
+    git config --global url."https://${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+    npm install
+    ```
+
+### 3. Install Peer Dependencies
 
 This library has minimal peer dependencies: `react` and `react-dom`.
 
 Ensure they are installed in your project (versions ^18.0.0 or ^19.0.0).
 
 > **Note**: All other internal dependencies (like Radix UI primitives) are automatically installed when you add the package.
+
+## Creating a release
+
+A release is a version tag plus a GitHub Release with the prebuilt tarball attached. Releases come from `main`. You need write access to the repository and `gh` logged in with the account that has it.
+
+1. Make sure everything for the release is merged to `main`, then update your checkout:
+
+   ```bash
+   git switch main
+   git pull
+   ```
+
+2. Pick the next version (semver) and set it in `package.json` and `package-lock.json` with a branch and a pull request, not a direct push:
+
+   ```bash
+   git switch -c chore/release-X.Y.Z
+   npm version X.Y.Z --no-git-tag-version
+   git commit -am "chore(release): bump version to X.Y.Z"
+   ```
+
+   Open a pull request, get it merged, then run `git switch main` and `git pull` again.
+
+3. Check the build and build the tarball. `npm pack` runs `prepack`, which runs `npm run build`:
+
+   ```bash
+   npm run build
+   npm pack
+   ```
+
+   This creates `redpumpkin-ui-kit-X.Y.Z.tgz`.
+
+4. Tag the merged commit and push the tag:
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+5. Create the GitHub Release and attach the tarball. Name the release after the tag and describe the changes since the previous release (`git log vPREVIOUS..vX.Y.Z --oneline`):
+
+   ```bash
+   gh release create vX.Y.Z redpumpkin-ui-kit-X.Y.Z.tgz --title vX.Y.Z --notes-file release-notes.md
+   ```
+
+   Include the install snippet from [Installation](#1-install-the-package) in the notes, with the new version.
+
+6. Check that the release page shows the tarball, then delete the local `.tgz`.
+
+Do not move or reuse a published tag. If a release is wrong, publish a new patch version.
 
 ## Aturan penggunaan untuk aplikasi
 
