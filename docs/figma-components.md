@@ -16,7 +16,7 @@ Run `npm run storybook` to open the examples below. Each row lists the main publ
 | Code Editor | `CodeEditor` | [CodeEditor](http://127.0.0.1:6006/?path=/story/ui-codeeditor--default) |
 | Select | `Select`, `SelectTrigger`, `SelectContent`, `Field` | [Select](http://127.0.0.1:6006/?path=/story/ui-select--default) |
 | Native Select | `NativeSelect`, `NativeSelectField` | [Native Select](http://127.0.0.1:6006/?path=/story/ui-nativeselect--default) |
-| Dropdown Menu | `DropdownMenu`, `DropdownMenuAccountItems` ([Figma](https://www.figma.com/design/3vNaBP80Bf2LiGCHMhiPmS/virtual-assistant-v.2.0?node-id=711-177965)) | [My Account](http://127.0.0.1:6006/?path=/story/ui-sidebar--workspace-menu), [DropdownMenu](http://127.0.0.1:6006/?path=/story/ui-dropdownmenu--default) |
+| Dropdown Menu | `DropdownMenu`, `DropdownMenuAccountItems` ([Figma](https://www.figma.com/design/3vNaBP80Bf2LiGCHMhiPmS/virtual-assistant-v.2.0?node-id=766-365503)) | [My Account](http://127.0.0.1:6006/?path=/story/ui-sidebar--workspace-menu), [DropdownMenu](http://127.0.0.1:6006/?path=/story/ui-dropdownmenu--default) |
 | Context Menu | `ContextMenu` | [ContextMenu](http://127.0.0.1:6006/?path=/story/ui-contextmenu--default) |
 | Menubar | `Menubar`, `MenubarTrigger`, `MenubarContent` | [Menubar](http://127.0.0.1:6006/?path=/story/ui-menubar--default) |
 | Command | `Command`, `Combobox`, `ComboboxField` | [Command](http://127.0.0.1:6006/?path=/story/ui-command--default), [Combobox](http://127.0.0.1:6006/?path=/story/ui-combobox--default), [Multiple](http://127.0.0.1:6006/?path=/story/ui-combobox--multiple), [Field](http://127.0.0.1:6006/?path=/story/ui-combobox--field) |

@@ -4,8 +4,7 @@ import {
   RiUserLine,
   RiBankCardLine,
   RiSettings3Line,
-  RiKeyboardLine,
-  RiTeamLine,
+  RiBuildingLine,
   RiAddLine,
   RiLogoutBoxRLine,
 } from '@remixicon/react'
@@ -241,7 +240,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <MenuGlyph src={submenu} className="text-muted-foreground ml-auto" />
+      <MenuGlyph src={submenu} className="ml-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
@@ -265,7 +264,6 @@ const accountActions = [
   ['Profile', RiUserLine, '⇧⌘P'],
   ['Billing', RiBankCardLine, '⌘B'],
   ['Settings', RiSettings3Line, '⌘S'],
-  ['Keyboard shortcuts', RiKeyboardLine, '⌘K'],
 ] as const
 
 export type DropdownMenuAccountAction =
@@ -288,12 +286,7 @@ function DropdownMenuAccountItems({
       <DropdownMenuGroup>
         {accountActions.map(([label, Icon, shortcut]) => (
           <DropdownMenuItem key={label} onSelect={() => onAction(label)}>
-            <Icon
-              aria-hidden
-              className={
-                label === 'Profile' ? undefined : 'text-text-secondary'
-              }
-            />
+            <Icon aria-hidden />
             {label}
             <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>
           </DropdownMenuItem>
@@ -303,7 +296,7 @@ function DropdownMenuAccountItems({
       <DropdownMenuGroup>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <RiTeamLine aria-hidden className="text-text-secondary" />
+            <RiBuildingLine aria-hidden />
             Workspace
           </DropdownMenuSubTrigger>
           <DropdownMenuPortal>
@@ -312,7 +305,7 @@ function DropdownMenuAccountItems({
         </DropdownMenuSub>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <RiAddLine aria-hidden className="text-text-secondary" />
+            <RiAddLine aria-hidden />
             Invite users
           </DropdownMenuSubTrigger>
           <DropdownMenuPortal>
@@ -325,7 +318,7 @@ function DropdownMenuAccountItems({
         variant="destructive"
         onSelect={() => onAction('Log out')}
       >
-        <RiLogoutBoxRLine aria-hidden />
+        <RiLogoutBoxRLine aria-hidden className="text-foreground" />
         Log out
         <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
       </DropdownMenuItem>
