@@ -25,8 +25,8 @@ Do not create a release by hand on the GitHub page.
 
 ## Setup (once)
 
-- The workflow uses the self-hosted `rp-laptop` runner. The repository must be
-  allowed in the org runner group (org → Settings → Actions → Runner groups).
+- The workflow uses GitHub-hosted `ubuntu-latest` runners, so a release never
+  waits on a self-hosted machine being online.
 - Actions → General → Workflow permissions: **Read and write**, and allow
   Actions to create pull requests, so release-please can open the release PR.
 - The package stays private to the org. Grant the projects that install it read

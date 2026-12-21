@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: [self-hosted, rp-laptop]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -33,7 +33,7 @@ jobs:
   publish:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
-    runs-on: [self-hosted, rp-laptop]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
