@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+ssh://git@github.com/redpumpkin-ai/redpumpkin-ui-kit.git"
   },
-  "version": "0.0.6",
+  "version": "0.1.0",
   "type": "module",
   "files": [
     "dist",

@@ -1,0 +1,55 @@
+# Changelog
+
+## [0.1.0](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/compare/redpumpkin-ui-kit-v0.0.6...redpumpkin-ui-kit-v0.1.0) (2026-12-21)
+
+
+### Features
+
+* **accordion:** add badgesVariant prop to AccordionTrigger and update styling ([b2a18e0](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/b2a18e0d4d7aca303c2d247aeed7bfb1436f6405))
+* **accordion:** change badgesVariant to 'rounded' in AccordionTrigger stories ([02e5f8a](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/02e5f8a4240dea3d7e1b15169648fbd9749046a4))
+* **accordion:** enhance Accordion component with badges and improved styling ([0452f57](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/0452f574f7d17d39778788a59c22a4fd4e67c45f))
+* Add enhanced Input component with password visibility toggle and TanStack Form integration. ([015846c](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/015846c98e3c4158cfafa6024ee2ddb7184b8d9c))
+* Add Feed and Tag components with corresponding stories for UI display ([e1d7cb4](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/e1d7cb46f5e8e493dbda92ba7c51bbde155d4c80))
+* add initial ui component library with tailwind and radix integration ([d3c4e9c](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/d3c4e9c5a66c9798b95d64ce7e983db71b48c9c1))
+* Add main React application entry point and update tsconfig to include src and lib directories. ([1f24d43](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/1f24d43a9fdf6b12eab1522116d74ec536e516aa))
+* add new UI components and stories for various elements ([08ef45e](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/08ef45e975d6cf1d89a6a1fc8146be71b055ab03))
+* Add Storybook configuration with `@storybook/addon-mcp` and introduce a Dockerfile. ([c429c66](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/c429c6642bd4e32da25263ec38f03b9dfc8197c8))
+* add Storybook stories for Button component and configure global theme switching. ([e99edce](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/e99edcebb220876b7b14a2130d4033c46fac8988))
+* Add Storybook stories for Card, Carousel, Dialog, Drawer, Popover, and Alert components. ([29cde5b](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/29cde5b489ec5d066c5e27f284649d9f6b016e1f))
+* align UI kit with Figma and add agent components ([ae675d6](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/ae675d6f2dcead7a45cae0a58684e44aaaeea52f))
+* **banner:** add Banner component with stories for various states ([578e5ad](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/578e5ad362992fd545eb47a94c321b65f48b8090))
+* **banner:** update Banner component styles and improve story examples ([ade7d44](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/ade7d44914b5bf8e2e3dcafa78c9912839e23dd1))
+* Bump package version, create main export file for UI components, and broaden peer dependency ranges. ([16e5c28](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/16e5c28fee66968a8fbb8c288fddf8064bf84181))
+* Bump package version, create main export file for UI components… ([e45cb9e](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/e45cb9e72c68245669cce6ced3c56c8f6e89fb24))
+* **empty:** wrap EmptyTitle and EmptyDescription in a flex container for improved layout ([373bf13](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/373bf13d9fc4e2d2c6ad73258a544e6b5b90ff3c))
+* ignore storybook-static ([ad19069](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/ad190696abe964b3b2dcb97685f103899a3a4703))
+* Implement a comprehensive set of UI components and their Storybook stories. ([c3ca0b2](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/c3ca0b2e6d268d2b17c76163cbc3b0b12e7fda1e))
+* Initialize RedPumpkin UI kit with global CSS theming and basic React application structure. ([5fbb3e3](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/5fbb3e3529ea253b35e030e6a282867ae3d3ca94))
+* **sidebar:** add default args for variant and collapsible properties ([0f81fec](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/0f81fecb7209199a8d18ada6f9cd7dd2b8ec9078))
+* **sidebar:** add default args for variant and collapsible properties ([98e6fa8](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/98e6fa823013eb3b63f557b52fb56c2bde869eb7))
+* **storybook:** add component stories for Sonner, Command and Sidebar ([11e968e](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/11e968e5d9396daaa1838f4302285a754a4a776a))
+* **storybook:** add form components and update input controls ([3a09f64](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/3a09f64b41bff0947247b3880395edde26a315a9))
+* **storybook:** add new UI component stories and clean up static assets ([a9fd916](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/a9fd916fa8f55dc11e398e6489059c8adbc19e91))
+* **storybook:** add new UI components and update existing ones ([0363d85](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/0363d8576012a6ce1287c0078de59044b9d52738))
+* **storybook:** add story generation script and initial stories ([49aa909](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/49aa909742ddec536401acc059d0c9f2203f1bab))
+* **storybook:** add Storybook configuration and UI component stories ([7fc01a8](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/7fc01a8e9e0eb6d33d957ae05f2c5a1342dfaf2b))
+* **storybook:** add user-event testing and update overlay components ([96966f2](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/96966f2b5b0431c9e577341d7b4c9386cc51057b))
+* **storybook:** enhance storybook components and add quality checks ([726b6a2](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/726b6a2751786656e26497a8c64e182f69943a22))
+* **tags:** add 'rounded' variant option and update styling for Tag component ([02e5f8a](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/02e5f8a4240dea3d7e1b15169648fbd9749046a4))
+* Update Storybook, add addon-docs, and configure Storybook ESLint plugin. ([dd175c3](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/dd175c319dd268f96cf1471c761a4e6992351af3))
+
+
+### Bug Fixes
+
+* **accordion:** adjust ChevronDownIcon size in AccordionTrigger component ([5bd81bb](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/5bd81bb5d4e1aad8a194eef6e1f2e90bbacee858))
+* cut sidebar profile long email or name, and remove component shadow ([cba6bce](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/cba6bce7b42a432cbae3f42170229648398649e8))
+* **feed:** add border to lineBar and lineBarExpand for improved visibility ([ed2b157](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/ed2b1575fead16c6dbc4b8451d378e40154cddca))
+* **feed:** update class for header text to allow word wrapping ([d2076ee](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/d2076ee4d8a1aa7d88120e25021303955acab119))
+* imported components ([f261416](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/f261416b8bc2c8e2591be16684ab91f8424c7886))
+* **input:** adjust focus-visible ring styles for improved accessibility ([6c517fc](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/6c517fc0d6c5985d0fe07a85f4486a61a13a4677))
+* **input:** adjust focus-visible ring styles for improved accessibility ([0f81fec](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/0f81fecb7209199a8d18ada6f9cd7dd2b8ec9078))
+* **input:** adjust focus-visible ring styles for improved accessibility ([98e6fa8](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/98e6fa823013eb3b63f557b52fb56c2bde869eb7))
+* set peer dependencies to wildcard ([c99b6d8](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/c99b6d87e20af899786686ba7e55f0c0ced6405e))
+* set peer dependencies to wildcard ([5e09b89](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/5e09b89cc9c9240afd3a87ae58b66f9dda3d72ff))
+* sidebar wrapper and dropdown ([29e717b](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/29e717b56d21e7a119183e860e8d2f373d2299ee))
+* **tags:** change font-medium to font-normal in tagVariants styling ([597ad35](https://github.com/redpumpkin-ai/redpumpkin-ui-kit/commit/597ad35d3044e2ed9d484319950223a4e028ffea))
